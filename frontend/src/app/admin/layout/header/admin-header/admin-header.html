@@ -1,0 +1,59 @@
+<header class="admin-header">
+
+  <button
+    type="button"
+    class="menu-button"
+    (click)="toggleMenu()"
+  >
+    ☰
+  </button>
+
+
+  <div class="header-title">
+
+    <h1>
+      Dashboard
+    </h1>
+
+    <span>
+      Prisha Enterprises Admin
+    </span>
+
+  </div>
+
+
+  <div class="header-actions">
+
+    <div class="admin-profile">
+
+      <div class="avatar">
+        {{ admin?.name?.charAt(0) || 'A' }}
+      </div>
+
+      <div class="admin-info">
+
+        <strong>
+          {{ admin?.name || 'Administrator' }}
+        </strong>
+
+        <span>
+          {{ admin?.role || 'Admin' }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()"
+      title="Logout"
+    >
+      ↪
+    </button>
+
+  </div>
+
+</header>

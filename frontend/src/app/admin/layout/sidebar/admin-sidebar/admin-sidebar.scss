@@ -1,0 +1,248 @@
+:host {
+  display: block;
+}
+
+
+.sidebar {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+  bottom: 0;
+
+  width: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: #17202a;
+
+  color: #ffffff;
+
+  z-index: 1000;
+
+  transition: width 0.25s ease;
+}
+
+
+.sidebar-brand {
+  height: 78px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 24px;
+
+  border-bottom: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+}
+
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #17202a;
+
+  font-size: 14px;
+  font-weight: 800;
+}
+
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+
+  margin-left: 12px;
+}
+
+
+.brand-text strong {
+  font-size: 15px;
+}
+
+
+.brand-text span {
+  margin-top: 2px;
+
+  font-size: 11px;
+
+  opacity: 0.55;
+}
+
+
+.sidebar-nav {
+  flex: 1;
+
+  padding: 18px 12px;
+
+  overflow-y: auto;
+}
+
+
+.nav-section {
+  margin-bottom: 22px;
+}
+
+
+.section-title {
+  padding: 0 12px;
+
+  margin-bottom: 7px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.38
+  );
+}
+
+
+.nav-item {
+  position: relative;
+
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  margin-bottom: 3px;
+
+  border-radius: 7px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.68
+  );
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+
+.nav-item:hover {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.06
+  );
+
+  color: #ffffff;
+}
+
+
+.nav-item.active {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.1
+  );
+
+  color: #ffffff;
+}
+
+
+.nav-item.active::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+
+  width: 3px;
+  height: 22px;
+
+  border-radius: 0 3px 3px 0;
+
+  background: #ffffff;
+}
+
+
+.nav-icon {
+  width: 28px;
+
+  font-size: 17px;
+
+  opacity: 0.75;
+}
+
+
+.nav-item span:last-of-type {
+  flex: 1;
+}
+
+
+.badge {
+  flex: none !important;
+
+  min-width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.1
+  );
+
+  font-size: 10px;
+}
+
+
+.sidebar-footer {
+  padding: 18px 24px;
+
+  border-top: 1px solid rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+}
+
+
+.version {
+  font-size: 10px;
+
+  color: rgba(
+    255,
+    255,
+    255,
+    0.35
+  );
+}

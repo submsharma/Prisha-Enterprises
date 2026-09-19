@@ -1,0 +1,12 @@
+@if (!isAdminRoute()) {
+  <app-header />
+}
+
+<main>
+  <router-outlet />
+</main>
+
+@if (!isAdminRoute()) {
+  <app-whatsapp-button />
+  <app-footer />
+}

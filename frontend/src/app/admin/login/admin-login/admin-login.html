@@ -1,0 +1,244 @@
+<div class="login-page">
+
+  <div class="login-wrapper">
+
+    <!-- Left branding section -->
+
+    <div class="login-brand">
+
+      <div class="brand-content">
+
+        <div class="brand-logo">
+          PE
+        </div>
+
+        <h1>
+          Prisha Enterprises
+        </h1>
+
+        <p>
+          Business Management Portal
+        </p>
+
+        <div class="brand-line"></div>
+
+        <span>
+          Building Materials • Interior Solutions •
+          Expert Execution
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- Login section -->
+
+    <div class="login-section">
+
+      <div class="login-card">
+
+        <div class="mobile-logo">
+          PE
+        </div>
+
+
+        <div class="login-header">
+
+          <h2>
+            Welcome Back
+          </h2>
+
+          <p>
+            Sign in to manage your business
+          </p>
+
+        </div>
+
+
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="login()"
+          novalidate
+        >
+
+
+          <!-- Email -->
+
+          <div class="form-group">
+
+            <label for="email">
+              Email Address
+            </label>
+
+            <div
+              class="input-wrapper"
+              [class.error]="
+                email.invalid &&
+                email.touched
+              "
+            >
+
+              <span class="input-icon">
+                ✉
+              </span>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Enter your email"
+                autocomplete="username"
+              />
+
+            </div>
+
+
+            @if (email.invalid && email.touched) {
+
+              <div class="field-error">
+
+                @if (email.errors?.['required']) {
+                  Email is required
+                }
+
+                @if (email.errors?.['email']) {
+                  Please enter a valid email
+                }
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <!-- Password -->
+
+          <div class="form-group">
+
+            <label for="password">
+              Password
+            </label>
+
+            <div
+              class="input-wrapper"
+              [class.error]="
+                password.invalid &&
+                password.touched
+              "
+            >
+
+              <span class="input-icon">
+                🔒
+              </span>
+
+
+              <input
+                id="password"
+                [type]="
+                  showPassword
+                    ? 'text'
+                    : 'password'
+                "
+                formControlName="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePassword()"
+              >
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+
+            </div>
+
+
+            @if (
+              password.invalid &&
+              password.touched
+            ) {
+
+              <div class="field-error">
+
+                @if (password.errors?.['required']) {
+                  Password is required
+                }
+
+                @if (
+                  password.errors?.['minlength']
+                ) {
+                  Password must be at least 6 characters
+                }
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <!-- API error -->
+
+          @if (errorMessage) {
+
+            <div class="login-error">
+
+              <span>⚠</span>
+
+              {{ errorMessage }}
+
+            </div>
+
+          }
+
+
+          <!-- Login -->
+
+          <button
+            type="submit"
+            class="login-button"
+            [disabled]="isLoading"
+          >
+
+            @if (isLoading) {
+
+              <span class="spinner"></span>
+
+              Signing in...
+
+            } @else {
+
+              Sign In
+
+            }
+
+          </button>
+
+
+        </form>
+
+
+        <div class="login-footer">
+
+          <span>
+            © {{ currentYear }} Prisha Enterprises
+          </span>
+
+          <span>
+            Admin Portal
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,116 @@
+.brand-hero {
+	padding: 124px 0 132px;
+	background:
+		linear-gradient(105deg, rgba(59, 36, 24, 0.98), rgba(59, 36, 24, 0.78)),
+		url('/prisha/assets/images/hero/hero-interior.jpg') center / cover;
+	color: var(--white);
+}
+
+.brand-hero h1 {
+	max-width: 720px;
+	margin: 0;
+	font-family: Georgia, serif;
+	font-size: clamp(54px, 8vw, 104px);
+	font-weight: 500;
+	line-height: 0.96;
+}
+
+.brand-hero p {
+	max-width: 560px;
+	margin: 28px 0 34px;
+	color: rgba(255, 255, 255, 0.76);
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+.brand-about {
+	background: var(--cream);
+}
+
+.brand-about-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 80px;
+	align-items: center;
+}
+
+.brand-about h2 {
+	margin: 0;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: clamp(38px, 5vw, 64px);
+	font-weight: 500;
+	line-height: 1.05;
+}
+
+.brand-about h2 span {
+	display: block;
+	color: var(--gold);
+}
+
+.brand-about p {
+	margin: 0 0 20px;
+	color: var(--text-light);
+	line-height: 1.85;
+}
+
+.brand-products {
+	background: var(--white);
+}
+
+.brand-product-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 1px;
+	border: 1px solid var(--border);
+	background: var(--border);
+}
+
+.brand-product-grid > div {
+	min-height: 230px;
+	padding: 28px;
+	background: var(--white);
+}
+
+.brand-product-grid > div > span {
+	color: var(--gold);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 2px;
+}
+
+.brand-product-grid h3 {
+	margin: 46px 0 12px;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: 24px;
+	font-weight: 500;
+}
+
+.brand-product-grid p {
+	margin: 0;
+	color: var(--text-light);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+	.brand-about-grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+
+	.brand-product-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 480px) {
+	.brand-hero {
+		padding: 88px 0 96px;
+	}
+
+	.brand-product-grid {
+		grid-template-columns: 1fr;
+	}
+}

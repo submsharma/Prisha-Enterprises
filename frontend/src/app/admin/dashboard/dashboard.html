@@ -1,0 +1,86 @@
+<div class="dashboard-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <h1>Welcome back, Admin</h1>
+    </div>
+
+    <button type="button" class="primary-btn">+ New Entry</button>
+  </header>
+
+  <section class="stats-grid" aria-label="Business summary">
+    @for (stat of stats; track stat.title) {
+      <article class="stat-card" [class]="'accent-' + stat.accent">
+        <div class="stat-icon">{{ stat.icon }}</div>
+
+        <div class="stat-info">
+          <span>{{ stat.title }}</span>
+          <strong>{{ stat.value }}</strong>
+        </div>
+      </article>
+    }
+  </section>
+
+  <section class="content-grid">
+    <article class="panel panel-large">
+      <div class="panel-header">
+        <div>
+          <h3>Recent enquiries</h3>
+          <span>Latest customer inquiries</span>
+        </div>
+
+        <a href="javascript:void(0)">View all</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Service</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Aisha Khan</td>
+              <td>Interior Design</td>
+              <td><span class="status pending">Pending</span></td>
+              <td>12 Sep</td>
+            </tr>
+            <tr>
+              <td>Rohan Patel</td>
+              <td>Project Enquiry</td>
+              <td><span class="status replied">Replied</span></td>
+              <td>11 Sep</td>
+            </tr>
+            <tr>
+              <td>Meera Shah</td>
+              <td>Product Inquiry</td>
+              <td><span class="status new">New</span></td>
+              <td>10 Sep</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>Quick actions</h3>
+          <span>Manage your website</span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button">+ Add Product</button>
+        <button type="button">+ Add Service</button>
+        <button type="button">+ Add Project</button>
+        <button type="button">⚙ Website Settings</button>
+      </div>
+    </article>
+  </section>
+</div>

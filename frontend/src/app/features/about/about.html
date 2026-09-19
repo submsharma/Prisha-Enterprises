@@ -1,0 +1,137 @@
+<section class="about-hero">
+	<div class="container about-hero-content">
+		<span class="eyebrow">ABOUT PRISHA ENTERPRISES</span>
+
+		<h1>
+			Materials that build.
+			<span>Spaces that last.</span>
+		</h1>
+
+		<p>
+			Prisha Enterprises brings building materials, interior solutions
+			and professional execution together for homes, businesses and institutions.
+		</p>
+	</div>
+</section>
+
+<section class="section about-intro">
+	<div class="container about-intro-grid">
+		<div>
+			<span class="eyebrow dark">WHO WE ARE</span>
+
+			<h2>
+				A dependable partner for
+				<span>every project.</span>
+			</h2>
+		</div>
+
+		<div class="about-copy">
+			<p>
+				We supply quality plywood, laminates, hardware and related building
+				materials while helping customers bring their interior and construction
+				plans to life.
+			</p>
+
+			<p>
+				Our work is grounded in straightforward advice, dependable service and
+				careful execution. Whether the requirement is a single product or a
+				complete project, we stay focused on the result.
+			</p>
+
+			<a routerLink="/contact" class="btn btn-primary">
+				Discuss Your Requirement <span>-></span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<section class="leadership-section">
+	<div class="container leadership-grid">
+		<div class="leadership-intro">
+			<span class="eyebrow dark">THE PEOPLE BEHIND PRISHA</span>
+
+			<h2>
+				Built with purpose,
+				<span>guided by experience.</span>
+			</h2>
+		</div>
+
+		<div class="leadership-details">
+			<div class="leadership-detail">
+				<span>OWNER</span>
+				<strong>Shubham Sharma &amp; Vikash Sharma</strong>
+			</div>
+
+			<div class="leadership-detail">
+				<span>CO-SPONSORED BY</span>
+				<strong>Arvind Sharma &amp; AmarNath Sharma</strong>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section strengths-section">
+	<div class="container">
+		<div class="section-heading">
+			<span class="eyebrow dark">THE PRISHA APPROACH</span>
+
+			<h2>
+				Built on service.
+				<span>Focused on trust.</span>
+			</h2>
+		</div>
+
+		<div class="strength-grid">
+			@for (strength of strengths; track strength.number) {
+				<article class="strength-card">
+					<span class="strength-number">{{ strength.number }}</span>
+					<h3>{{ strength.title }}</h3>
+					<p>{{ strength.description }}</p>
+				</article>
+			}
+		</div>
+	</div>
+</section>
+
+<section class="clients-section">
+	<div class="container clients-grid">
+		<div class="clients-intro">
+			<span class="eyebrow">CLIENTS AND ASSOCIATIONS</span>
+
+			<h2>
+				Trusted for work that
+				<span>matters.</span>
+			</h2>
+
+			<p>
+				Our experience includes supporting institutional and public-service
+				requirements where quality, clarity and timely delivery matter.
+			</p>
+		</div>
+
+		<div class="client-list">
+			@for (client of clients; track client.name) {
+				<div class="client-item">
+					<span class="client-mark">P</span>
+					<div>
+						<strong>{{ client.name }}</strong>
+						<span>{{ client.detail }}</span>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</section>
+
+<section class="about-cta">
+	<div class="container about-cta-content">
+		<div>
+			<span class="eyebrow">LET'S WORK TOGETHER</span>
+			<h2>Have a project in mind?</h2>
+		</div>
+
+		<a routerLink="/contact" class="btn btn-light">
+			Contact Us <span>-></span>
+		</a>
+	</div>
+</section>

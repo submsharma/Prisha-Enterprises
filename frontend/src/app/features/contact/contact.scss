@@ -1,0 +1,203 @@
+.contact-hero {
+	padding: 112px 0 118px;
+	background:
+		linear-gradient(105deg, rgba(247, 243, 235, 0.98), rgba(247, 243, 235, 0.72)),
+		url('/prisha/assets/images/hero/hero-interior.jpg') center / cover;
+}
+
+.contact-hero h1 {
+	max-width: 760px;
+	margin: 0;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: clamp(52px, 7vw, 92px);
+	font-weight: 500;
+	line-height: 0.98;
+}
+
+.contact-hero h1 span {
+	display: block;
+	color: var(--gold);
+}
+
+.contact-hero p {
+	max-width: 600px;
+	margin: 26px 0 0;
+	color: var(--text-light);
+	font-size: 16px;
+	line-height: 1.8;
+}
+
+.contact-section {
+	background: var(--white);
+}
+
+.contact-grid {
+	display: grid;
+	grid-template-columns: minmax(280px, 0.8fr) minmax(420px, 1.2fr);
+	gap: 100px;
+	align-items: start;
+}
+
+.contact-info h2 {
+	margin: 0;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: clamp(38px, 5vw, 64px);
+	font-weight: 500;
+	line-height: 1.05;
+}
+
+.contact-info h2 span {
+	display: block;
+	color: var(--gold);
+}
+
+.contact-info > p {
+	max-width: 400px;
+	margin: 25px 0 45px;
+	color: var(--text-light);
+	line-height: 1.8;
+}
+
+.contact-detail {
+	padding: 20px 0;
+	border-top: 1px solid var(--border);
+}
+
+.contact-detail:last-child {
+	border-bottom: 1px solid var(--border);
+}
+
+.contact-detail > span {
+	display: block;
+	margin-bottom: 10px;
+	color: var(--gold);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 2px;
+}
+
+.contact-detail a,
+.contact-detail p {
+	margin: 0;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: 22px;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
+.contact-detail a:hover {
+	color: var(--gold);
+}
+
+.contact-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	padding: 34px;
+	border: 1px solid var(--border);
+	background: var(--cream);
+}
+
+.contact-form label {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	color: var(--primary);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.contact-form label:nth-of-type(5),
+.contact-form label:nth-of-type(6),
+.contact-form button,
+.success-message {
+	grid-column: 1 / -1;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+	width: 100%;
+	padding: 14px 15px;
+	border: 1px solid var(--border);
+	border-radius: 2px;
+	outline: 0;
+	background: var(--white);
+	color: var(--text);
+	font-size: 13px;
+	font-weight: 400;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form textarea {
+	min-height: 130px;
+	resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+	color: #9b9288;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+	border-color: var(--gold);
+	box-shadow: 0 0 0 3px rgba(184, 137, 60, 0.14);
+}
+
+.contact-form input.ng-invalid.ng-touched,
+.contact-form select.ng-invalid.ng-touched,
+.contact-form textarea.ng-invalid.ng-touched {
+	border-color: #b54a3a;
+}
+
+.contact-form button {
+	justify-self: start;
+	margin-top: 4px;
+}
+
+.success-message {
+	padding: 16px 18px;
+	border-left: 3px solid #3f8058;
+	background: #e8f3eb;
+	color: #28563a;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+	.contact-grid {
+		grid-template-columns: 1fr;
+		gap: 52px;
+	}
+
+	.contact-info > p {
+		max-width: 600px;
+	}
+}
+
+@media (max-width: 560px) {
+	.contact-hero {
+		padding: 82px 0 88px;
+	}
+
+	.contact-form {
+		grid-template-columns: 1fr;
+		padding: 22px;
+	}
+
+	.contact-form label:nth-of-type(5),
+	.contact-form label:nth-of-type(6),
+	.contact-form button,
+	.success-message {
+		grid-column: auto;
+	}
+
+	.contact-form button {
+		width: 100%;
+	}
+}

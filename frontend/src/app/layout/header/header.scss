@@ -1,0 +1,179 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  height: 82px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-bottom: 1px solid #eee7df;
+
+  backdrop-filter: blur(12px);
+}
+
+.header-container {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+
+  font-family: Georgia, serif;
+  font-size: 28px;
+
+  color: var(--gold);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-text strong {
+  font-family: Georgia, serif;
+
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.logo-text span {
+  margin-top: 2px;
+
+  font-size: 8px;
+  letter-spacing: 3px;
+
+  color: var(--gold);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.main-nav a {
+  position: relative;
+
+  padding: 31px 0;
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--gold);
+}
+
+.nav-contact {
+  padding: 12px 22px !important;
+
+  background: var(--primary);
+
+  color: white !important;
+
+  border-radius: 3px;
+}
+
+.nav-login {
+  padding: 10px 16px !important;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(184, 137, 60, 0.08);
+  color: var(--primary) !important;
+  font-weight: 700;
+}
+
+.mobile-menu-button {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 8px;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.mobile-menu-button span {
+  display: block;
+
+  height: 2px;
+
+  margin: 5px 0;
+
+  background: var(--primary);
+}
+
+@media (max-width: 850px) {
+
+  .mobile-menu-button {
+    display: block;
+  }
+
+  .main-nav {
+    position: absolute;
+
+    top: 82px;
+    left: 0;
+    right: 0;
+
+    display: none;
+    flex-direction: column;
+
+    padding: 20px;
+
+    background: white;
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    width: 100%;
+
+    padding: 12px 0;
+
+    text-align: center;
+  }
+
+  .nav-contact {
+    padding: 13px !important;
+  }
+
+}

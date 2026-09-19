@@ -1,0 +1,58 @@
+.whatsapp-button {
+  position: fixed;
+
+  right: 25px;
+  bottom: 25px;
+
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 20px;
+
+  border: 0;
+  border-radius: 30px;
+
+  background: #25d366;
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.whatsapp-button:hover {
+  transform: translateY(-3px);
+}
+
+.whatsapp-icon {
+  font-size: 18px;
+}
+
+@media (max-width: 550px) {
+
+  .whatsapp-button {
+    right: 15px;
+    bottom: 15px;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 0;
+
+    justify-content: center;
+  }
+
+  .whatsapp-text {
+    display: none;
+  }
+
+}

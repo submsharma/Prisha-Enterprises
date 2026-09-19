@@ -1,0 +1,83 @@
+<section class="page-hero interior-hero">
+
+  <div class="container">
+
+    <span class="eyebrow dark">
+      INTERIOR SOLUTIONS
+    </span>
+
+    <h1>
+      Spaces made
+      <span>for living.</span>
+    </h1>
+
+    <p>
+      From concept to execution, we create functional and
+      beautiful interiors for homes, offices and commercial spaces.
+    </p>
+
+    <a
+      routerLink="/contact"
+      class="btn btn-primary"
+    >
+      Discuss Your Project →
+    </a>
+
+  </div>
+
+</section>
+
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-heading centered">
+
+      <span class="eyebrow dark">
+        OUR SERVICES
+      </span>
+
+      <h2>
+        Interior solutions for
+        <span>every space.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="service-grid">
+
+      @for (service of services; track service.title) {
+
+        <article class="service-card">
+
+          <img
+            [src]="service.image"
+            [alt]="service.title"
+            loading="lazy"
+          />
+
+          <div class="service-overlay"></div>
+
+          <div class="service-content">
+
+            <h3>
+              {{ service.title }}
+            </h3>
+
+            <a routerLink="/contact">
+              Enquire →
+            </a>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

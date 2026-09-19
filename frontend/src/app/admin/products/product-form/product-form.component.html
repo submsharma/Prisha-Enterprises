@@ -1,0 +1,172 @@
+<div class="form-page">
+  <div class="breadcrumb-row">
+    <a routerLink="/admin/products" class="back-link">Products</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ isEditMode ? 'Edit product' : 'Add product' }}</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">Catalogue management</span>
+      <h2>{{ isEditMode ? 'Edit product' : 'Add product' }}</h2>
+      <p>{{ isEditMode ? 'Keep your product information accurate and ready for customers.' : 'Create a product for your website catalogue.' }}</p>
+    </div>
+
+    @if (isEditMode) {
+      <div class="record-chip">
+        <span class="record-dot"></span>
+        <span>Product #{{ productId }}</span>
+      </div>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert error">{{ errorMessage }}</div>
+  }
+
+  @if (isLoading) {
+    <div class="loading-note" role="status">Loading the latest product details...</div>
+  }
+
+  <form class="edit-layout" [formGroup]="productForm" (ngSubmit)="saveProduct()">
+      <div class="form-card form-main">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">01</span>
+            <h3>Product details</h3>
+          </div>
+          <span class="required-note"><b>*</b> Required fields</span>
+        </div>
+
+        <div class="field-grid">
+          <label class="field field-wide">
+            <span>Product name <b>*</b></span>
+            <input formControlName="name" type="text" placeholder="Premium plywood" autocomplete="off" />
+            @if (productForm.controls.name.invalid && productForm.controls.name.touched) {
+              <small>Product name is required.</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Category <b>*</b></span>
+            <input formControlName="category" type="text" placeholder="Plywood" />
+            @if (productForm.controls.category.invalid && productForm.controls.category.touched) {
+              <small>Category is required.</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Brand ID <em>optional</em></span>
+            <input formControlName="brandId" type="number" min="0" placeholder="1" />
+          </label>
+
+          <label class="field">
+            <span>Brand type</span>
+            <select formControlName="brandType">
+              <option value="Own">Own</option>
+              <option value="Distributor">Distributor</option>
+            </select>
+          </label>
+
+          <label class="field field-wide">
+            <span>Description</span>
+            <textarea formControlName="description" rows="5" placeholder="Describe the product and its best uses."></textarea>
+          </label>
+
+          <label class="field field-wide">
+            <span>Image URL <em>optional</em></span>
+            <div class="input-with-icon">
+              <span class="link-icon" aria-hidden="true">↗</span>
+              <input
+                formControlName="image"
+                type="url"
+                placeholder="https://example.com/product.jpg"
+                (input)="imagePreviewUrl = productForm.controls.image.value"
+              />
+            </div>
+          </label>
+
+          <div class="field field-wide upload-field">
+            <span>Upload image <em>optional</em></span>
+            <label class="upload-control">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span>
+                <strong>{{ isUploadingImage ? 'Uploading image...' : 'Choose an image' }}</strong>
+                <small>JPG, PNG or WEBP up to 5 MB</small>
+              </span>
+              <input type="file" accept="image/*" [disabled]="isUploadingImage" (change)="onImageSelected($event)" />
+            </label>
+            @if (imageFileName) {
+              <div class="selected-image">
+                <span>{{ imageFileName }}</span>
+                <button type="button" (click)="removeImage()" aria-label="Remove selected image">Remove</button>
+              </div>
+            }
+          </div>
+
+          <label class="field field-wide">
+            <span>Applications <em>comma separated</em></span>
+            <input formControlName="applications" type="text" placeholder="Furniture, Modular Kitchen, Wardrobe" />
+          </label>
+        </div>
+      </div>
+
+      <aside class="form-side">
+        <div class="preview-card">
+          <div class="side-heading">
+            <div>
+              <span class="section-kicker">Preview</span>
+              <h3>Product image</h3>
+            </div>
+            <span class="image-type">JPG · PNG</span>
+          </div>
+
+          <div class="image-preview">
+            @if (imagePreviewUrl) {
+              <img [src]="imagePreviewUrl" [alt]="productForm.controls.name.value || 'Product preview'" />
+            } @else {
+              <span class="image-placeholder-icon">▧</span>
+              <strong>No image added</strong>
+              <small>Add an image URL to preview it here.</small>
+            }
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="side-heading">
+            <div>
+              <span class="section-kicker">02</span>
+              <h3>Visibility</h3>
+            </div>
+          </div>
+
+          <label class="toggle-field">
+            <span class="toggle-copy">
+              <strong>Featured product</strong>
+              <small>Show in featured catalogue sections.</small>
+            </span>
+            <input formControlName="featured" type="checkbox" />
+          </label>
+          <label class="toggle-field">
+            <span class="toggle-copy">
+              <strong>Active product</strong>
+              <small>Allow this product in active listings.</small>
+            </span>
+            <input formControlName="status" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="helper-card">
+          <span class="helper-icon">i</span>
+          <p>Changes are saved to the live catalogue when you select <strong>Save changes</strong>.</p>
+        </div>
+      </aside>
+
+      <div class="form-actions">
+        <a routerLink="/admin/products" class="cancel-button">Cancel</a>
+        <button type="submit" class="save-button" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (isEditMode ? 'Save changes' : 'Create product') }}
+        </button>
+      </div>
+  </form>
+</div>

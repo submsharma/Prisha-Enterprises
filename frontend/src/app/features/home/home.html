@@ -1,0 +1,665 @@
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-container">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        BUILDING MATERIALS • INTERIORS • CONTRACTING
+      </span>
+
+      <h1>
+        BUILD.
+        <span>DECORATE.</span>
+        TRANSFORM.
+      </h1>
+
+      <p class="hero-description">
+        Premium plywood, laminates, hardware and complete interior
+        solutions — bringing quality materials and professional
+        execution together under one roof.
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          routerLink="/products"
+          class="btn btn-primary"
+        >
+          Explore Products
+          <span>→</span>
+        </a>
+
+        <button
+          type="button"
+          class="btn btn-light-outline"
+          (click)="requestInteriorConsultation()"
+        >
+          Get Interior Consultation
+        </button>
+
+      </div>
+
+      <div class="hero-location">
+        <span class="location-icon">⌖</span>
+        Lucknow • Varanasi • Mughalsarai
+      </div>
+
+    </div>
+
+    <div class="hero-brand">
+
+      <div class="brand-mark">
+        P
+      </div>
+
+      <div class="brand-name">
+        <strong>PRISHA</strong>
+        <span>ENTERPRISES</span>
+      </div>
+
+      <div class="brand-tagline">
+        YOUR SPACE. OUR COMMITMENT.
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BUSINESS CATEGORIES -->
+<section class="section categories-section">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+        <span class="eyebrow dark">
+          WHAT WE DO
+        </span>
+
+        <h2>
+          Everything your project needs,
+          <span>under one roof.</span>
+        </h2>
+      </div>
+
+      <p>
+        From premium materials to complete interior execution,
+        Prisha Enterprises brings multiple capabilities together
+        for a simpler project experience.
+      </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+      @for (category of businessCategories; track category.title) {
+
+        <a
+          class="category-card"
+          [routerLink]="category.link"
+        >
+
+          <div class="category-icon">
+            {{ category.icon }}
+          </div>
+
+          <div class="category-content">
+
+            <h3>
+              {{ category.title }}
+            </h3>
+
+            <p>
+              {{ category.description }}
+            </p>
+
+            <span class="category-link">
+              Explore
+              <span>→</span>
+            </span>
+
+          </div>
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- MATERIAL + EXECUTION -->
+<section class="section capability-section">
+
+  <div class="container capability-container">
+
+    <div class="capability-image">
+
+      <div class="image-placeholder">
+        <span>YOUR SHOWROOM / PROJECT IMAGE</span>
+      </div>
+
+      <div class="experience-card">
+
+        <strong>ONE PARTNER</strong>
+
+        <span>
+          MATERIAL + EXECUTION
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="capability-content">
+
+      <span class="eyebrow dark">
+        THE PRISHA ADVANTAGE
+      </span>
+
+      <h2>
+        We don't just supply
+        <span>materials.</span>
+      </h2>
+
+      <p class="lead">
+        We help you take your project from material selection
+        to finished space.
+      </p>
+
+      <p>
+        Whether you are a homeowner, contractor, architect,
+        retailer or business, Prisha Enterprises connects
+        quality materials with professional execution.
+      </p>
+
+
+      <div class="process-list">
+
+        <div class="process-item">
+
+          <div class="process-number">01</div>
+
+          <div>
+            <strong>SOURCE</strong>
+            <p>Choose the right materials for your project.</p>
+          </div>
+
+        </div>
+
+
+        <div class="process-item">
+
+          <div class="process-number">02</div>
+
+          <div>
+            <strong>PLAN</strong>
+            <p>Understand requirements, design and budget.</p>
+          </div>
+
+        </div>
+
+
+        <div class="process-item">
+
+          <div class="process-number">03</div>
+
+          <div>
+            <strong>EXECUTE</strong>
+            <p>Professional interior and project execution.</p>
+          </div>
+
+        </div>
+
+
+        <div class="process-item">
+
+          <div class="process-number">04</div>
+
+          <div>
+            <strong>DELIVER</strong>
+            <p>Complete the project with attention to detail.</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- KRIDHA -->
+<section class="section brand-section">
+
+  <div class="container">
+
+    <div class="brand-panel">
+
+      <div class="brand-panel-content">
+
+        <span class="eyebrow">
+          OUR MATERIAL PARTNER
+        </span>
+
+        <h2>
+          Kridha
+          <span>Laminates</span>
+        </h2>
+
+        <p>
+          Explore premium laminates and plywood solutions
+          for furniture, interiors and construction projects.
+        </p>
+
+        <div class="brand-products">
+
+          <span>Plywood</span>
+          <span>Laminates</span>
+          <span>Decorative Surfaces</span>
+          <span>Interior Materials</span>
+
+        </div>
+
+        <div class="brand-actions">
+
+          <a
+            routerLink="/brands"
+            class="btn btn-light"
+          >
+            Explore Brand
+          </a>
+
+          <button
+            type="button"
+            class="text-button"
+            (click)="requestProductPrice()"
+          >
+            Get Product Price →
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <div class="brand-visual">
+
+        <div class="laminate-stack">
+
+          <div class="laminate laminate-one"></div>
+          <div class="laminate laminate-two"></div>
+          <div class="laminate laminate-three"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- INTERIOR SOLUTIONS -->
+<section class="section interiors-section">
+
+  <div class="container">
+
+    <div class="section-heading centered">
+
+      <span class="eyebrow dark">
+        INTERIOR SOLUTIONS
+      </span>
+
+      <h2>
+        Spaces designed around
+        <span>you.</span>
+      </h2>
+
+      <p>
+        From individual interior elements to complete turnkey
+        projects, we help transform houses, offices and
+        commercial spaces.
+      </p>
+
+    </div>
+
+
+    <div class="interior-grid">
+
+      @for (service of interiorServices; track service.title) {
+
+        <article class="interior-card">
+
+          <div class="interior-image">
+
+            <img
+              [src]="service.image"
+              [alt]="service.title"
+              loading="lazy"
+            />
+
+            <div class="interior-overlay"></div>
+
+          </div>
+
+          <div class="interior-info">
+
+            <h3>
+              {{ service.title }}
+            </h3>
+
+            <p>
+              {{ service.description }}
+            </p>
+
+            <a routerLink="/interior-solutions">
+              Discover
+              <span>→</span>
+            </a>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+
+    <div class="center-action">
+
+      <a
+        routerLink="/interior-solutions"
+        class="btn btn-primary"
+      >
+        Explore Interior Solutions
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WHY PRISHA -->
+<section class="section why-section">
+
+  <div class="container">
+
+    <div class="section-heading centered">
+
+      <span class="eyebrow dark">
+        WHY PRISHA ENTERPRISES
+      </span>
+
+      <h2>
+        Built on business.
+        <span>Focused on trust.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="why-grid">
+
+      <div class="why-card">
+
+        <div class="why-number">
+          01
+        </div>
+
+        <h3>
+          Quality Products
+        </h3>
+
+        <p>
+          Carefully selected materials for residential,
+          commercial and interior applications.
+        </p>
+
+      </div>
+
+
+      <div class="why-card">
+
+        <div class="why-number">
+          02
+        </div>
+
+        <h3>
+          Complete Solutions
+        </h3>
+
+        <p>
+          Material supply and professional interior execution
+          through a unified business network.
+        </p>
+
+      </div>
+
+
+      <div class="why-card">
+
+        <div class="why-number">
+          03
+        </div>
+
+        <h3>
+          Project Experience
+        </h3>
+
+        <p>
+          Practical understanding of material requirements,
+          contracting and interior execution.
+        </p>
+
+      </div>
+
+
+      <div class="why-card">
+
+        <div class="why-number">
+          04
+        </div>
+
+        <h3>
+          Local Presence
+        </h3>
+
+        <p>
+          Serving customers and projects across Lucknow,
+          Varanasi and Mughalsarai.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section class="section projects-section">
+
+  <div class="container">
+
+    <div class="section-heading projects-heading">
+
+      <div>
+
+        <span class="eyebrow dark">
+          OUR PROJECTS
+        </span>
+
+        <h2>
+          Work that speaks
+          <span>for itself.</span>
+        </h2>
+
+      </div>
+
+      <a
+        routerLink="/projects"
+        class="outline-link"
+      >
+        View All Projects →
+      </a>
+
+    </div>
+
+
+    <div class="projects-grid">
+
+      @for (project of projects; track project.title) {
+
+        <article class="project-card">
+
+          <div class="project-image">
+
+            <img
+              [src]="project.image"
+              [alt]="project.title"
+              loading="lazy"
+            />
+
+          </div>
+
+          <div class="project-info">
+
+            <span>
+              {{ project.category }}
+            </span>
+
+            <h3>
+              {{ project.title }}
+            </h3>
+
+            <p>
+              {{ project.location }}
+            </p>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- LOCATIONS -->
+<section class="locations-section">
+
+  <div class="container locations-container">
+
+    <div>
+
+      <span class="eyebrow">
+        OUR PRESENCE
+      </span>
+
+      <h2>
+        Serving projects across
+        <span>Uttar Pradesh.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="locations">
+
+      <div class="location">
+        <strong>01</strong>
+        <span>Lucknow</span>
+      </div>
+
+      <div class="location">
+        <strong>02</strong>
+        <span>Varanasi</span>
+      </div>
+
+      <div class="location">
+        <strong>03</strong>
+        <span>Mughalsarai</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+
+  <div class="container cta-container">
+
+    <div>
+
+      <span class="eyebrow">
+        LET'S BUILD SOMETHING GREAT
+      </span>
+
+      <h2>
+        Have a project
+        <span>in mind?</span>
+      </h2>
+
+      <p>
+        Talk to us about materials, interiors or complete
+        project execution.
+      </p>
+
+    </div>
+
+
+    <div class="cta-actions">
+
+      <button
+        type="button"
+        class="btn btn-whatsapp"
+        (click)="requestInteriorConsultation()"
+      >
+        WhatsApp Us
+        <span>→</span>
+      </button>
+
+      <a
+        routerLink="/contact"
+        class="btn btn-light-outline"
+      >
+        Contact Us
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

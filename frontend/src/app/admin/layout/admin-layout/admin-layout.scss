@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+
+.admin-layout {
+  min-height: 100vh;
+
+  display: flex;
+
+  background: #f5f6f8;
+}
+
+
+.admin-main {
+  flex: 1;
+
+  min-width: 0;
+
+  margin-left: 260px;
+
+  transition: margin-left 0.25s ease;
+}
+
+
+.admin-content {
+  padding: 30px;
+}
+
+
+.sidebar-collapsed .admin-main {
+  margin-left: 78px;
+}
+
+.sidebar-collapsed .sidebar {
+  width: 78px;
+}
+
+.sidebar-collapsed .brand-text,
+.sidebar-collapsed .section-title,
+.sidebar-collapsed .nav-item span:nth-child(2),
+.sidebar-collapsed .nav-item .badge,
+.sidebar-collapsed .sidebar-footer {
+  display: none;
+}
+
+.sidebar-collapsed .brand-logo {
+  margin: 0 auto;
+}
+
+.sidebar-collapsed .nav-item {
+  justify-content: center;
+}
+
+.sidebar-collapsed .nav-icon {
+  width: auto;
+  margin: 0;
+}
+
+
+@media (max-width: 900px) {
+
+  .admin-main {
+    margin-left: 78px;
+  }
+
+  .admin-content {
+    padding: 20px;
+  }
+
+}

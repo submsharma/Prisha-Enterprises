@@ -1,0 +1,197 @@
+<section class="contact-hero">
+
+  <div class="container">
+
+    <span class="eyebrow dark">
+      CONTACT US
+    </span>
+
+    <h1>
+      Let's discuss your
+      <span>next project.</span>
+    </h1>
+
+    <p>
+      Looking for materials, interiors or complete project execution?
+      Tell us what you need.
+    </p>
+
+  </div>
+
+</section>
+
+
+<section class="section contact-section">
+
+  <div class="container contact-grid">
+
+    <div class="contact-info">
+
+      <span class="eyebrow dark">
+        GET IN TOUCH
+      </span>
+
+      <h2>
+        We're here
+        <span>to help.</span>
+      </h2>
+
+      <p>
+        Contact us for product enquiries, material requirements,
+        interior projects or contracting services.
+      </p>
+
+
+      <div class="contact-detail">
+
+        <span>PHONE / WHATSAPP</span>
+
+        <a href="tel:+918090309996">
+          +91 80903 09996
+        </a>
+
+      </div>
+
+
+      <div class="contact-detail">
+
+        <span>LOCATIONS</span>
+
+        <p>
+          Lucknow<br>
+          Varanasi<br>
+          Mughalsarai
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <form
+      class="contact-form"
+      [formGroup]="contactForm"
+      (ngSubmit)="submit()"
+    >
+
+      @if (submitted) {
+
+        <div class="success-message">
+
+          Thank you!
+
+          <br>
+
+          We have received your enquiry.
+
+        </div>
+
+      }
+
+
+      <label>
+        Name
+
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="Your name"
+        />
+
+      </label>
+
+
+      <label>
+        Phone
+
+        <input
+          type="tel"
+          formControlName="phone"
+          placeholder="10 digit mobile number"
+        />
+
+      </label>
+
+
+      <label>
+        Email
+
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Your email"
+        />
+
+      </label>
+
+
+      <label>
+        Location
+
+        <input
+          type="text"
+          formControlName="location"
+          placeholder="Lucknow / Varanasi / etc."
+        />
+
+      </label>
+
+
+      <label>
+        Requirement
+
+        <select formControlName="requirement">
+
+          <option value="">
+            Select requirement
+          </option>
+
+          <option value="Plywood">
+            Plywood
+          </option>
+
+          <option value="Laminates">
+            Laminates
+          </option>
+
+          <option value="Interior">
+            Interior Work
+          </option>
+
+          <option value="Contracting">
+            Contracting
+          </option>
+
+          <option value="Other">
+            Other
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <label>
+        Message
+
+        <textarea
+          formControlName="message"
+          rows="5"
+          placeholder="Tell us about your requirement"
+        ></textarea>
+
+      </label>
+
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+      >
+        Send Enquiry →
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

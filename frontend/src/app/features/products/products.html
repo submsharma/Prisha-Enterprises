@@ -1,0 +1,450 @@
+<!-- =========================================================
+     PRODUCTS HERO
+========================================================= -->
+
+<section class="products-hero">
+
+  <div class="container">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        MATERIALS & PRODUCTS
+      </span>
+
+      <h1>
+        Materials that bring
+        <span>ideas to life.</span>
+      </h1>
+
+      <p>
+        Explore plywood, laminates and interior materials
+        for residential and commercial projects.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     PRODUCT CONTENT
+========================================================= -->
+
+<section class="products-section">
+
+  <div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="section-header">
+
+      <div>
+
+        <span class="eyebrow">
+          OUR PRODUCTS
+        </span>
+
+        <h2>
+          Quality materials for
+          <span>every project.</span>
+        </h2>
+
+      </div>
+
+      <p>
+        From furniture and kitchens to complete interior
+        projects, choose materials suited to your application.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         SEARCH + FILTERS
+    ====================================================== -->
+
+    <div class="filters">
+
+
+      <!-- SEARCH -->
+
+      <div class="search-box">
+
+        <span class="search-icon">
+          ⌕
+        </span>
+
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search products..."
+          aria-label="Search products"
+        />
+
+        @if (searchTerm) {
+
+          <button
+            type="button"
+            class="clear-search"
+            (click)="searchTerm = ''"
+          >
+            ×
+          </button>
+
+        }
+
+      </div>
+
+
+      <!-- CATEGORY -->
+
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Category
+        </span>
+
+        <div class="filter-buttons">
+
+          @for (category of categories; track category) {
+
+            <button
+              type="button"
+              [class.active]="selectedCategory === category"
+              (click)="selectCategory(category)"
+            >
+              {{ category }}
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <!-- BRAND -->
+
+      <div class="filter-group">
+
+        <span class="filter-label">
+          Brand
+        </span>
+
+        <div class="filter-buttons">
+
+          @for (brand of brands; track brand) {
+
+            <button
+              type="button"
+              [class.active]="selectedBrand === brand"
+              (click)="selectBrand(brand)"
+            >
+              {{ brand }}
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      @if (
+        selectedCategory !== 'All' ||
+        selectedBrand !== 'All' ||
+        searchTerm
+      ) {
+
+        <button
+          type="button"
+          class="clear-filters"
+          (click)="clearFilters()"
+        >
+          Clear Filters
+        </button>
+
+      }
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULT COUNT
+    ====================================================== -->
+
+    <div class="results-info">
+
+      <span>
+        {{ filteredProducts.length }}
+        {{ filteredProducts.length === 1 ? 'Product' : 'Products' }}
+      </span>
+
+      @if (selectedCategory !== 'All') {
+
+        <span class="result-separator">
+          /
+        </span>
+
+        <span>
+          {{ selectedCategory }}
+        </span>
+
+      }
+
+      @if (selectedBrand !== 'All') {
+
+        <span class="result-separator">
+          /
+        </span>
+
+        <span>
+          {{ selectedBrand }}
+        </span>
+
+      }
+
+    </div>
+
+
+    <!-- =====================================================
+         PRODUCTS GRID
+    ====================================================== -->
+
+    @if (filteredProducts.length > 0) {
+
+      <div class="products-grid">
+
+        @for (
+          product of filteredProducts;
+          track product.id
+        ) {
+
+          <article class="product-card">
+
+
+            <!-- IMAGE -->
+
+            <a
+              class="product-image"
+              [routerLink]="['/products', product.id]"
+            >
+
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                loading="lazy"
+              />
+
+
+              @if (product.featured) {
+
+                <span class="featured-badge">
+                  Featured
+                </span>
+
+              }
+
+            </a>
+
+
+            <!-- CONTENT -->
+
+            <div class="product-content">
+
+
+              <!-- META -->
+
+              <div class="product-meta">
+
+                <span>
+                  {{ product.category }}
+                </span>
+
+                <span>
+                  {{ product.brand }}
+                </span>
+
+              </div>
+
+
+              <!-- TITLE -->
+
+              <h3>
+
+                <a
+                  [routerLink]="['/products', product.id]"
+                >
+                  {{ product.name }}
+                </a>
+
+              </h3>
+
+
+              <!-- DESCRIPTION -->
+
+              <p>
+                {{ product.description }}
+              </p>
+
+
+              <!-- APPLICATIONS -->
+
+              <div class="applications">
+
+                @for (
+                  application of (product.applications ?? []).slice(0, 3);
+                  track application
+                ) {
+
+                  <span>
+                    {{ application }}
+                  </span>
+
+                }
+
+              </div>
+
+
+              <!-- BRAND TYPE -->
+
+              @if (product.brandType === 'Distributor') {
+
+                <div class="distributor-label">
+
+                  <span class="dot"></span>
+
+                  Distributed by
+                  Prisha Enterprises
+
+                </div>
+
+              }
+
+
+              <!-- FOOTER -->
+
+              <div class="product-footer">
+
+                <a
+                  [routerLink]="['/products', product.id]"
+                  class="view-product"
+                >
+                  View Details
+                  <span>→</span>
+                </a>
+
+
+                <a
+                  [href]="getProductWhatsAppUrl(product)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whatsapp-link"
+                  aria-label="Enquire about product on WhatsApp"
+                >
+                  WhatsApp
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+
+    <!-- =====================================================
+         EMPTY STATE
+    ====================================================== -->
+
+    @if (filteredProducts.length === 0) {
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          ○
+        </div>
+
+        <h3>
+          No products found
+        </h3>
+
+        <p>
+          Try changing your search or filter selection.
+        </p>
+
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="clearFilters()"
+        >
+          View All Products
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     ENQUIRY CTA
+========================================================= -->
+
+<section class="products-cta">
+
+  <div class="container">
+
+    <div class="cta-content">
+
+      <span class="eyebrow light">
+        NEED HELP CHOOSING?
+      </span>
+
+      <h2>
+        Not sure which material
+        <span>is right for you?</span>
+      </h2>
+
+      <p>
+        Tell us about your project and we'll help you
+        choose suitable materials for your requirements.
+      </p>
+
+      <div class="cta-actions">
+
+        <a
+          routerLink="/contact"
+          class="btn-light"
+        >
+          Request a Quote
+        </a>
+
+        <a
+          href="https://wa.me/918090309996?text=Hello%20Prisha%20Enterprises%2C%20I%20need%20help%20choosing%20materials%20for%20my%20project."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-outline-light"
+        >
+          Talk on WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

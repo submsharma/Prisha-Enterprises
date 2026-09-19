@@ -1,0 +1,193 @@
+<div class="page">
+  <div class="page-header">
+    <div class="title-wrap">
+      <span class="eyebrow">Catalog</span>
+      <h2>Products</h2>
+      <p>Manage products displayed on the Prisha Enterprises website.</p>
+    </div>
+
+    <a routerLink="/admin/products/add" class="add-button"> + Add Product </a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card primary">
+      <span class="stat-label">Total</span>
+      <strong>{{ totalProducts }}</strong>
+      <small>Products</small>
+    </div>
+
+    <div class="stat-card success">
+      <span class="stat-label">Active</span>
+      <strong>{{ activeProductsCount }}</strong>
+      <small>Live listings</small>
+    </div>
+
+    <div class="stat-card warning">
+      <span class="stat-label">Featured</span>
+      <strong>{{ featuredProductsCount }}</strong>
+      <small>Highlighted</small>
+    </div>
+
+    <div class="stat-card neutral">
+      <span class="stat-label">Inactive</span>
+      <strong>{{ inactiveProductsCount }}</strong>
+      <small>Drafts</small>
+    </div>
+  </div>
+
+  @if (toastMessage) {
+    <div class="success-toast" role="status" aria-live="polite">
+      <span class="toast-icon" aria-hidden="true">✓</span>
+      <span>{{ toastMessage }}</span>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert error">
+      {{ errorMessage }}
+      <button type="button" class="retry-button" (click)="loadProducts()">Retry</button>
+    </div>
+  }
+
+  <div class="filter-card">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        [(ngModel)]="searchText"
+        (input)="applyFilters()"
+        placeholder="Search products..."
+      />
+    </div>
+
+    <select [(ngModel)]="selectedCategory" (change)="applyFilters()">
+      <option value="all">All Categories</option>
+
+      @for (category of categories; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+
+    <select [(ngModel)]="selectedStatus" (change)="applyFilters()">
+      <option value="all">All Status</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div class="table-card">
+    @if (isLoading) {
+      <div class="loading">Loading products...</div>
+    }
+
+    @if (!isLoading && filteredProducts.length === 0) {
+      <div class="empty">
+        <div class="empty-icon">▣</div>
+        <h3>No products found</h3>
+        <p>Add your first product to start managing your catalogue.</p>
+        <a routerLink="/admin/products/add" class="empty-button">+ Add Product</a>
+      </div>
+    }
+
+    @if (!isLoading && filteredProducts.length > 0) {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Featured</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (product of filteredProducts; track product.id) {
+              <tr>
+                <td>
+                  <div class="product-cell">
+                    <div class="product-image">
+                      @if (product.image) {
+                        <img
+                          [src]="product.image"
+                          [alt]="product.name"
+                          (error)="hideImage($event)"
+                        />
+                      } @else {
+                        <span>▣</span>
+                      }
+                    </div>
+
+                    <div class="product-meta">
+                      <strong>{{ product.name }}</strong>
+                      <small>{{ product.slug }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>{{ product.brand_name || '—' }}</td>
+
+                <td>
+                  <span class="category">{{ product.category }}</span>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="featured-toggle"
+                    [class.featured]="product.is_featured"
+                    [class.not-featured]="!product.is_featured"
+                    [disabled]="updatingFeaturedProductId === product.id"
+                    [attr.aria-busy]="updatingFeaturedProductId === product.id"
+                    (click)="toggleFeatured(product)"
+                  >
+                    @if (updatingFeaturedProductId === product.id) {
+                      <span class="button-loader"></span>
+                      <span>Updating...</span>
+                    } @else {
+                      {{ product.is_featured ? 'Featured' : 'Not featured' }}
+                    }
+                  </button>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="status-toggle"
+                    [class.active-status]="isActive(product)"
+                    [class.inactive-status]="!isActive(product)"
+                    [disabled]="updatingStatusProductId === product.id"
+                    [attr.aria-busy]="updatingStatusProductId === product.id"
+                    [attr.aria-label]="isActive(product) ? 'Deactivate product' : 'Activate product'"
+                    (click)="toggleStatus(product)"
+                  >
+                    @if (updatingStatusProductId === product.id) {
+                      <span class="button-loader"></span>
+                      <span>Updating...</span>
+                    } @else {
+                      {{ isActive(product) ? 'Active' : 'Inactive' }}
+                    }
+                  </button>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button type="button" class="edit" (click)="editProduct(product.id)">
+                      Edit
+                    </button>
+
+                    <button type="button" class="delete" (click)="deleteProduct(product)">
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
