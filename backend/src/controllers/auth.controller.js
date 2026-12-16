@@ -4,11 +4,16 @@ const jwt = require("jsonwebtoken");
 const { pool } = require("../config/database");
 
 const login = async (req, res) => {
+  console.log("Admin login request received:", req);
   try {
-    const { email, password } = req.body;
-    console.log("Login request received:", { email, password });
+    const { email: submittedEmail, password } = req.body || {};
+    const email =
+      typeof submittedEmail === "string"
+        ? submittedEmail.trim().toLowerCase()
+        : "";
+
     // Validate request
-    if (!email || !password) {
+    if (!email || typeof password !== "string" || !password) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required",

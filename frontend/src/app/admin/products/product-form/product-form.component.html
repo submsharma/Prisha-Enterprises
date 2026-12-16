@@ -49,9 +49,27 @@
 
           <label class="field">
             <span>Category <b>*</b></span>
-            <input formControlName="category" type="text" placeholder="Plywood" />
-            @if (productForm.controls.category.invalid && productForm.controls.category.touched) {
-              <small>Category is required.</small>
+            <select formControlName="categoryId" [disabled]="isLoadingCategories()">
+              <option [ngValue]="0" disabled>
+                {{ isLoadingCategories() ? 'Loading categories...' : 'Select a category' }}
+              </option>
+              @for (category of categoryOptions; track category.id) {
+                <option [ngValue]="category.id">
+                  {{ category.name }}{{ isCategoryActive(category) ? '' : ' (Inactive - current product)' }}
+                </option>
+              }
+            </select>
+            @if (categoryErrorMessage()) {
+              <small class="field-error">
+                {{ categoryErrorMessage() }}
+                <button type="button" class="retry-link" (click)="loadCategories()">Retry</button>
+              </small>
+            } @else if (!isLoadingCategories() && categoryOptions.length === 0) {
+              <small class="field-error">
+                No active categories. <a routerLink="/admin/categories">Create or activate a category</a>.
+              </small>
+            } @else if (productForm.controls.categoryId.invalid && productForm.controls.categoryId.touched) {
+              <small>Please select a category.</small>
             }
           </label>
 

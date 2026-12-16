@@ -1,0 +1,121 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Website content</span>
+      <h2>Projects</h2>
+      <p>Add your completed work and share project photos on the website.</p>
+    </div>
+    <button type="button" class="primary-button" (click)="openNewProject()">+ Add project</button>
+  </header>
+
+  @if (errorMessage) {
+    <p class="notice error" role="alert">{{ errorMessage }}</p>
+  }
+  @if (successMessage) {
+    <p class="notice success" role="status">{{ successMessage }}</p>
+  }
+
+  <section class="form-card">
+    <h3>{{ editingId ? 'Edit project' : 'Add a project' }}</h3>
+    <p class="form-intro">Fields marked * are required. Upload up to 10 photos (5 MB each).</p>
+
+    <form (ngSubmit)="saveProject()">
+      <div class="fields">
+        <label>
+          <span>Project title *</span>
+          <input name="title" [(ngModel)]="title" required maxlength="180" placeholder="Modern family home" />
+        </label>
+        <label>
+          <span>Category *</span>
+          <select name="category" [(ngModel)]="category" required>
+            <option value="" disabled>Select a category</option>
+            @for (option of categories; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Location *</span>
+          <input name="location" [(ngModel)]="location" required maxlength="150" placeholder="Lucknow" />
+        </label>
+        <label>
+          <span>Duration *</span>
+          <input name="duration" [(ngModel)]="duration" required maxlength="100" placeholder="45 days" />
+        </label>
+        <label class="wide">
+          <span>Description</span>
+          <textarea name="description" [(ngModel)]="description" rows="4" placeholder="Describe the work completed."></textarea>
+        </label>
+        <label class="wide">
+          <span>Services <small>Comma separated</small></span>
+          <input name="services" [(ngModel)]="services" placeholder="Interior design, modular kitchen" />
+        </label>
+      </div>
+
+      <div class="photo-upload">
+        <div>
+          <strong>Project photos *</strong>
+          <small>Select multiple JPG, PNG, or WEBP photos. Up to 10 photos total.</small>
+        </div>
+        <label class="file-button">
+          Choose photos
+          <input type="file" accept="image/*" multiple (change)="onPhotosSelected($event)" />
+        </label>
+      </div>
+
+      @if (existingPhotos.length || pendingPhotos.length) {
+        <div class="photo-grid">
+          @for (photo of existingPhotos; track photo; let index = $index) {
+            <div class="photo-item">
+              <img [src]="photo" alt="Project photo" />
+              <button type="button" (click)="removeExistingPhoto(index)" aria-label="Remove project photo">×</button>
+            </div>
+          }
+          @for (photo of pendingPhotos; track photo.previewUrl; let index = $index) {
+            <div class="photo-item">
+              <img [src]="photo.previewUrl" [alt]="photo.file.name" />
+              <button type="button" (click)="removePendingPhoto(index)" aria-label="Remove selected photo">×</button>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="form-actions">
+        @if (editingId) {
+          <button type="button" class="secondary-button" (click)="openNewProject()">Cancel edit</button>
+        }
+        <button type="submit" class="primary-button" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : (editingId ? 'Save changes' : 'Publish project') }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="projects-section">
+    <h3>Your projects</h3>
+    @if (isLoading) {
+      <p class="empty-state">Loading projects...</p>
+    } @else if (!projects.length) {
+      <p class="empty-state">No projects added yet. Use the form above to publish your first one.</p>
+    } @else {
+      <div class="project-grid">
+        @for (project of projects; track project.id) {
+          <article class="project-card">
+            @if (project.photos.length) {
+              <img class="cover" [src]="project.photos[0]" [alt]="project.title" />
+            }
+            <div class="project-copy">
+              <span class="category">{{ project.category }} · {{ project.location }}</span>
+              <h4>{{ project.title }}</h4>
+              <p>{{ project.duration }} · {{ project.photos.length }} photo{{ project.photos.length === 1 ? '' : 's' }}</p>
+              <div class="card-actions">
+                <button type="button" class="secondary-button" (click)="editProject(project)">Edit</button>
+                <button type="button" class="delete-button" (click)="deleteProject(project)">Delete</button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>

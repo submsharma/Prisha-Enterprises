@@ -1,0 +1,90 @@
+<section class="enquiries-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Communication</span>
+      <h1>Enquiries</h1>
+      <p>Messages submitted through the website contact form.</p>
+    </div>
+    <button type="button" class="refresh-button" (click)="loadEnquiries()" [disabled]="isLoading()">
+      Refresh
+    </button>
+  </header>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span>New enquiries</span>
+      <strong>{{ newEnquiriesCount }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Total enquiries</span>
+      <strong>{{ enquiries().length }}</strong>
+    </article>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadEnquiries()">Retry</button>
+    </div>
+  }
+
+  <div class="table-card">
+    @if (isLoading()) {
+      <div class="empty-state">Loading enquiries...</div>
+    } @else if (enquiries().length === 0) {
+      <div class="empty-state">
+        <h2>No enquiries yet</h2>
+        <p>Website contact form submissions will appear here.</p>
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Requirement</th>
+              <th>Message</th>
+              <th>Received</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (enquiry of enquiries(); track enquiry.id) {
+              <tr>
+                <td>
+                  <strong>{{ enquiry.name }}</strong>
+                  <a [href]="'tel:' + enquiry.phone">{{ enquiry.phone }}</a>
+                  @if (enquiry.email) {
+                    <a [href]="'mailto:' + enquiry.email">{{ enquiry.email }}</a>
+                  }
+                  @if (enquiry.location) {
+                    <small>{{ enquiry.location }}</small>
+                  }
+                </td>
+                <td>{{ enquiry.requirement }}</td>
+                <td class="message-cell">{{ enquiry.message || '—' }}</td>
+                <td>{{ enquiry.created_at | date: 'medium' }}</td>
+                <td>
+                  <span class="status" [class.read]="enquiry.status !== 'New'">{{ enquiry.status }}</span>
+                </td>
+                <td>
+                  <select
+                    class="status-select"
+                    [value]="enquiry.status"
+                    [disabled]="updatingId() !== null"
+                    (change)="onStatusChange(enquiry, $event)"
+                  >
+                    @for (status of statuses; track status) {
+                      <option [value]="status">{{ status }}</option>
+                    }
+                  </select>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

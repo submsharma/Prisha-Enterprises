@@ -1,0 +1,145 @@
+<section class="master-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Catalogue management</span>
+      <h1>{{ title }}</h1>
+      <p>Manage {{ isCategoryMaster ? 'product categories' : 'brands' }} stored in the database.</p>
+    </div>
+    <span class="record-count">{{ rows().length }} {{ isCategoryMaster ? 'categories' : 'brands' }}</span>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="notice error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadRows()">Retry</button>
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="notice success" role="status">{{ successMessage() }}</div>
+  }
+
+  <div class="master-layout">
+    <form class="editor-card" [formGroup]="form" (ngSubmit)="save()">
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">{{ editingId() ? 'Update record' : 'New record' }}</span>
+          <h2>{{ editingId() ? 'Edit' : 'Add' }} {{ isCategoryMaster ? 'category' : 'brand' }}</h2>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>{{ isCategoryMaster ? 'Category' : 'Brand' }} name <b>*</b></span>
+        <input formControlName="name" type="text" autocomplete="off" />
+        @if (form.controls.name.invalid && form.controls.name.touched) {
+          <small>A name is required (maximum 150 characters).</small>
+        }
+      </label>
+
+      @if (isCategoryMaster) {
+        <label class="field">
+          <span>Description</span>
+          <textarea formControlName="description" rows="3"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Image URL</span>
+          <input formControlName="image" type="url" />
+        </label>
+
+        <label class="status-field">
+          <span>
+            <strong>Active category</strong>
+            <small>Available for use in the catalogue.</small>
+          </span>
+          <input formControlName="status" type="checkbox" />
+        </label>
+      }
+
+      <div class="form-actions">
+        @if (editingId()) {
+          <button type="button" class="secondary-button" (click)="cancelEdit()">Cancel</button>
+        }
+        <button type="submit" class="primary-button" [disabled]="isSaving()">
+          {{ isSaving() ? 'Saving...' : (editingId() ? 'Save changes' : 'Create') }}
+        </button>
+      </div>
+    </form>
+
+    <div class="table-card">
+      <div class="table-heading">
+        <div>
+          <span class="eyebrow">Database records</span>
+          <h2>{{ isCategoryMaster ? 'Categories' : 'Brands' }}</h2>
+        </div>
+        <button type="button" class="secondary-button" (click)="loadRows()" [disabled]="isLoading()">
+          Refresh
+        </button>
+      </div>
+
+      @if (isLoading()) {
+        <div class="empty-state">Loading {{ isCategoryMaster ? 'categories' : 'brands' }}...</div>
+      } @else if (rows().length === 0) {
+        <div class="empty-state">No {{ isCategoryMaster ? 'categories' : 'brands' }} yet. Add one to get started.</div>
+      } @else {
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="no">No.</span></th>
+                <th>Name</th>
+                @if (isCategoryMaster) {
+                  <th>Image</th>
+                  <th>Slug</th>
+                  <th>Status</th>
+                }
+                <th class="actions-heading">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of rows(); track row.id) {
+                <tr>
+                  <td>{{ rows().indexOf(row) + 1 }}</td>
+                  <td>
+                    <strong>{{ row.name }}</strong>
+                    @if (isCategoryMaster && row.description) {
+                      <small class="description">{{ row.description }}</small>
+                    }
+                  </td>
+                  @if (isCategoryMaster) {
+                    <td>
+                      @if (row.image) {
+                        <img class="category-image" [src]="row.image" [alt]="row.name" loading="lazy" />
+                      } @else {
+                        <span class="no-image">No image</span>
+                      }
+                    </td>
+                    <td><span class="slug">{{ row.slug }}</span></td>
+                    <td>
+                      <span class="status" [class.inactive]="row.status !== true && row.status !== 1">
+                        {{ row.status === true || row.status === 1 ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                  }
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="edit-button" (click)="edit(row)">Edit</button>
+                      <button
+                        type="button"
+                        class="delete-button"
+                        [disabled]="deletingId() === row.id"
+                        (click)="delete(row)"
+                      >
+                        {{ deletingId() === row.id ? 'Deleting...' : 'Delete' }}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

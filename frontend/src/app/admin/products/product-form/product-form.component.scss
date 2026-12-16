@@ -197,6 +197,20 @@ h3 {
   font-weight: 400;
 }
 
+.field-error a,
+.retry-link {
+  color: #1d4ed8;
+}
+
+.retry-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+}
+
 .input-with-icon { position: relative; }
 .input-with-icon input { padding-left: 34px; }
 .link-icon {

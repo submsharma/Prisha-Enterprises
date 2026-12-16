@@ -71,6 +71,26 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'categories',
+        data: { master: 'categories' },
+        loadComponent: () =>
+          import('./admin/catalog-master/catalog-master').then((m) => m.CatalogMaster),
+      },
+      {
+        path: 'brands',
+        data: { master: 'brands' },
+        loadComponent: () =>
+          import('./admin/catalog-master/catalog-master').then((m) => m.CatalogMaster),
+      },
+      {
+        path: 'enquiries',
+        loadComponent: () => import('./admin/enquiries/enquiries').then((m) => m.Enquiries),
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./admin/projects/projects').then((m) => m.AdminProjects),
+      },
+      {
         path: 'products/add',
         loadComponent: () =>
           import('./admin/products/product-form/product-form.component').then(
@@ -82,6 +102,13 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./admin/products/product-form/product-form.component').then(
             (m) => m.ProductFormComponent,
+          ),
+      },
+      {
+        path: '**',
+        loadComponent: () =>
+          import('./admin/under-development/under-development').then(
+            (m) => m.UnderDevelopment,
           ),
       },
     ],

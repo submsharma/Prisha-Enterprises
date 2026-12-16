@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { ProjectService, Project as UploadedProject } from '../../core/services/project.service';
+
 interface Project {
   id: number;
   title: string;
@@ -8,6 +10,7 @@ interface Project {
   description: string;
   image: string;
   services: string[];
+  photos?: string[];
 }
 
 @Component({
@@ -17,9 +20,14 @@ interface Project {
   styleUrl: './projects.scss',
   templateUrl: './projects.html',
 })
-export class Projects {
+export class Projects implements OnInit {
+  private readonly projectService = inject(ProjectService);
 
-    selectedCategory = 'All';
+  selectedCategory = 'All';
+  uploadedProjects: UploadedProject[] = [];
+  selectedProject: Project | null = null;
+  selectedPhotoIndex = 0;
+  loadError = '';
 
 
   readonly projectCategories = [
@@ -164,15 +172,62 @@ export class Projects {
 
   ];
 
+  ngOnInit(): void {
+    this.projectService.getPublicProjects().subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.uploadedProjects = response.data || [];
+        } else {
+          this.loadError = response.message || 'Unable to load additional projects.';
+        }
+      },
+      error: (error: { error?: { message?: string } }) => {
+        this.loadError = error?.error?.message || 'Unable to load additional projects.';
+      },
+    });
+  }
+
   get filteredProjects(): Project[] {
+    const allProjects = [
+      ...this.projects,
+      ...this.uploadedProjects.map((project) => ({
+        ...project,
+        id: -project.id,
+        image: project.photos[0] || '',
+      })),
+    ];
 
     if (this.selectedCategory === 'All') {
-      return this.projects;
+      return allProjects;
     }
 
-    return this.projects.filter(
+    return allProjects.filter(
       project => project.category === this.selectedCategory
     );
+  }
+
+  projectPhotos(project: Project): string[] {
+    return project.photos?.length ? project.photos : [project.image];
+  }
+
+  openProject(project: Project): void {
+    this.selectedProject = project;
+    this.selectedPhotoIndex = 0;
+  }
+
+  closeProject(): void {
+    this.selectedProject = null;
+  }
+
+  moveProjectPhoto(direction: number): void {
+    if (!this.selectedProject) return;
+    const photoCount = this.projectPhotos(this.selectedProject).length;
+    this.selectedPhotoIndex = (this.selectedPhotoIndex + direction + photoCount) % photoCount;
+  }
+
+  get selectedProjectPhoto(): string {
+    if (!this.selectedProject) return '';
+    return this.projectPhotos(this.selectedProject)[this.selectedPhotoIndex] || '';
   }
 
   selectCategory(category: string): void {

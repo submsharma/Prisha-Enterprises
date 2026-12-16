@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { timeout } from 'rxjs';
 
+import { CategoryMaster } from '../../../core/models/catalog-master.model';
 import { Product, ProductPayload } from '../../../core/models/product.model';
+import { CatalogMasterService } from '../../../core/services/catalog-master.service';
 import { ProductService } from '../../../core/services/product.service';
 
 @Component({
@@ -16,6 +18,7 @@ import { ProductService } from '../../../core/services/product.service';
 })
 export class ProductFormComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
+  private catalogMasterService = inject(CatalogMasterService);
   private productService = inject(ProductService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
@@ -24,13 +27,17 @@ export class ProductFormComponent implements OnInit {
   isLoading = false;
   isSaving = false;
   isUploadingImage = false;
+  isLoadingCategories = signal(false);
   errorMessage = '';
+  categoryErrorMessage = signal('');
   imageFileName = '';
   imagePreviewUrl = '';
+  categories = signal<CategoryMaster[]>([]);
+  private currentProduct: Product | null = null;
 
   productForm = this.formBuilder.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(150)]],
-    category: ['', [Validators.required, Validators.maxLength(100)]],
+    categoryId: [0, [Validators.required, Validators.min(1)]],
     brandId: [0],
     brandType: ['Own' as 'Own' | 'Distributor'],
     description: [''],
@@ -44,13 +51,51 @@ export class ProductFormComponent implements OnInit {
     return this.productId !== null;
   }
 
+  get categoryOptions(): CategoryMaster[] {
+    const selectedCategoryId = this.productForm.controls.categoryId.value;
+    return this.categories().filter(
+      (category) => this.isCategoryActive(category) || category.id === selectedCategoryId,
+    );
+  }
+
   ngOnInit(): void {
+    this.loadCategories();
+
     const id = this.route.snapshot.paramMap.get('id');
 
     if (id) {
       this.productId = Number(id);
       this.loadProduct();
     }
+  }
+
+  loadCategories(): void {
+    this.isLoadingCategories.set(true);
+    this.categoryErrorMessage.set('');
+
+    this.catalogMasterService.getCategories().pipe(timeout(10000)).subscribe({
+      next: (response) => {
+        this.isLoadingCategories.set(false);
+
+        if (!response.success) {
+          this.categoryErrorMessage.set(response.message || 'Unable to load categories.');
+          return;
+        }
+
+        this.categories.set(response.data || []);
+        if (this.currentProduct) {
+          this.productForm.controls.categoryId.setValue(this.resolveCategoryId(this.currentProduct));
+        }
+      },
+      error: (error) => {
+        this.isLoadingCategories.set(false);
+        this.categoryErrorMessage.set(
+          error?.name === 'TimeoutError'
+            ? 'Loading categories timed out.'
+            : error?.error?.message || 'Unable to load categories.',
+        );
+      },
+    });
   }
 
   loadProduct(): void {
@@ -93,16 +138,36 @@ export class ProductFormComponent implements OnInit {
   saveProduct(): void {
     this.errorMessage = '';
 
+    if (this.isLoadingCategories()) {
+      this.errorMessage = 'Wait for categories to finish loading before saving.';
+      return;
+    }
+
     if (this.productForm.invalid) {
       this.productForm.markAllAsTouched();
       return;
     }
 
-    this.isSaving = true;
     const values = this.productForm.getRawValue();
+    const category = this.categories().find((item) => item.id === values.categoryId);
+    if (!category) {
+      this.errorMessage = this.categoryErrorMessage() || 'Select a category from the list.';
+      return;
+    }
+
+    const categoryBelongsToCurrentProduct =
+      this.currentProduct?.category_id === category.id ||
+      (!this.currentProduct?.category_id && this.currentProduct?.category === category.name);
+    if (!this.isCategoryActive(category) && !categoryBelongsToCurrentProduct) {
+      this.errorMessage = 'Select an active category.';
+      return;
+    }
+
+    this.isSaving = true;
     const payload: ProductPayload = {
       name: values.name.trim(),
-      category: values.category.trim(),
+      category_id: category.id,
+      category: category.name,
       brand_id: values.brandId || null,
       brand_type: values.brandType,
       description: values.description.trim(),
@@ -253,6 +318,19 @@ export class ProductFormComponent implements OnInit {
     return value === undefined || value === null ? fallback : value === true || value === 1;
   }
 
+  isCategoryActive(category: CategoryMaster): boolean {
+    return category.status === true || category.status === 1;
+  }
+
+  private resolveCategoryId(product: Product): number {
+    const categories = this.categories();
+    if (product.category_id && categories.some((category) => category.id === product.category_id)) {
+      return product.category_id;
+    }
+
+    return categories.find((category) => category.name === product.category)?.id || 0;
+  }
+
   private loadCachedProduct(): boolean {
     try {
       const cachedProducts = JSON.parse(localStorage.getItem('admin_products_cache') || '[]');
@@ -272,9 +350,10 @@ export class ProductFormComponent implements OnInit {
   }
 
   private patchProductForm(product: Product): void {
+    this.currentProduct = product;
     this.productForm.patchValue({
       name: product.name,
-      category: product.category || '',
+      categoryId: this.resolveCategoryId(product),
       brandId: product.brand_id || 0,
       brandType: (product.brandType || product.brand_type) === 'Distributor' ? 'Distributor' : 'Own',
       description: product.description || '',

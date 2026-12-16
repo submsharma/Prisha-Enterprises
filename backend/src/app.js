@@ -4,6 +4,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const path = require('path');
+const swaggerUi = require('swagger-ui-express');
+const openApiSpec = require('./docs/openapi');
 
 const app = express();
 app.use(morgan("dev"));
@@ -11,6 +13,10 @@ app.use(morgan("dev"));
 const authRoutes = require('./routes/auth.routes');
 const productsRoutes = require('./routes/products.routes');
 const categoriesRoutes = require('./routes/categories.routes');
+const brandsRoutes = require('./routes/brands.routes');
+const enquiriesRoutes = require('./routes/enquiries.routes');
+const adminEnquiriesRoutes = require('./routes/admin-enquiries.routes');
+const projectsRoutes = require('./routes/projects.routes');
 
 // ===============================
 // Security
@@ -48,6 +54,24 @@ app.use(
 
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
+const swaggerContentSecurityPolicy = (_req, res, next) => {
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; base-uri 'self'; font-src 'self' https: data:; form-action 'self'; frame-ancestors 'self'; img-src 'self' data: https:; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'",
+  );
+  next();
+};
+
+app.get('/api-docs.json', swaggerContentSecurityPolicy, (_req, res) => {
+  res.status(200).json(openApiSpec);
+});
+app.use(
+  '/api-docs',
+  swaggerContentSecurityPolicy,
+  swaggerUi.serve,
+  swaggerUi.setup(openApiSpec, { explorer: true }),
+);
+
 // ===============================
 // Health Check
 // ===============================
@@ -74,9 +98,19 @@ app.get('/api', (req, res) => {
 // ===============================
 app.use('/api/admin/auth', authRoutes);
 
+app.use('/api/enquiries', enquiriesRoutes);
+
+app.use('/api/admin/enquiries', adminEnquiriesRoutes);
+
 app.use('/api/admin', productsRoutes);
 
 app.use('/api/admin', categoriesRoutes);
+
+app.use('/api/admin', brandsRoutes);
+
+app.use('/api/projects', projectsRoutes.publicRouter);
+
+app.use('/api/admin/projects', projectsRoutes.adminRouter);
 
 // ===============================
 // Export

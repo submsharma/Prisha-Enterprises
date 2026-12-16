@@ -169,6 +169,21 @@
 	line-height: 1.6;
 }
 
+.error-message {
+	grid-column: 1 / -1;
+	padding: 14px 16px;
+	border-left: 3px solid #b54a3a;
+	background: #fff0ed;
+	color: #923b30;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.contact-form button:disabled {
+	cursor: wait;
+	opacity: 0.7;
+}
+
 @media (max-width: 850px) {
 	.contact-grid {
 		grid-template-columns: 1fr;

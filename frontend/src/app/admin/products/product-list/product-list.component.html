@@ -178,8 +178,13 @@
                       Edit
                     </button>
 
-                    <button type="button" class="delete" (click)="deleteProduct(product)">
-                      Delete
+                    <button
+                      type="button"
+                      class="delete"
+                      [disabled]="deletingProductId === product.id"
+                      (click)="deleteProduct(product)"
+                    >
+                      {{ deletingProductId === product.id ? 'Deleting...' : 'Delete' }}
                     </button>
                   </div>
                 </td>

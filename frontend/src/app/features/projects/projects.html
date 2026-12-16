@@ -43,6 +43,9 @@
 
     </div>
 
+    @if (loadError) {
+      <p class="projects-load-error" role="status">{{ loadError }}</p>
+    }
 
     <!-- Projects -->
 
@@ -96,9 +99,9 @@
                   {{ project.duration }}
                 </span>
 
-                <strong>
+                <button type="button" (click)="openProject(project)">
                   View Project →
-                </strong>
+                </button>
 
               </div>
 
@@ -111,6 +114,35 @@
       }
 
     </div>
+
+    @if (selectedProject) {
+      <div class="project-gallery-backdrop" (click)="closeProject()">
+        <section
+          class="project-gallery"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="selectedProject.title + ' photo gallery'"
+          (click)="$event.stopPropagation()"
+        >
+          <button type="button" class="gallery-close" aria-label="Close gallery" (click)="closeProject()">×</button>
+          <img [src]="selectedProjectPhoto" [alt]="selectedProject.title" />
+          <div class="gallery-caption">
+            <div>
+              <span>{{ selectedProject.category }} · {{ selectedProject.location }}</span>
+              <h2>{{ selectedProject.title }}</h2>
+              <p>{{ selectedProject.description }}</p>
+            </div>
+            @if (projectPhotos(selectedProject).length > 1) {
+              <div class="gallery-controls">
+                <button type="button" aria-label="Previous photo" (click)="moveProjectPhoto(-1)">←</button>
+                <span>{{ selectedPhotoIndex + 1 }} / {{ projectPhotos(selectedProject).length }}</span>
+                <button type="button" aria-label="Next photo" (click)="moveProjectPhoto(1)">→</button>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+    }
 
   </div>
 

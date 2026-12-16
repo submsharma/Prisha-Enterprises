@@ -52,6 +52,8 @@ export class ProductListComponent implements OnInit {
 
   updatingStatusProductId: number | null = null;
 
+  deletingProductId: number | null = null;
+
 
   constructor(private cdr: ChangeDetectorRef) {
 
@@ -77,6 +79,7 @@ export class ProductListComponent implements OnInit {
         if (!response.success) {
           this.errorMessage =
             response.message || 'Unable to load products.';
+          this.cdr.markForCheck();
           return;
         }
 
@@ -92,6 +95,7 @@ export class ProductListComponent implements OnInit {
         );
 
         this.applyFilters();
+        this.cdr.markForCheck();
       },
 
       error: (error) => {
@@ -102,6 +106,7 @@ export class ProductListComponent implements OnInit {
             ? 'API timeout. Check backend.'
             : error?.error?.message ||
               'Unable to load products.';
+        this.cdr.markForCheck();
       }
     });
 }
@@ -175,7 +180,10 @@ export class ProductListComponent implements OnInit {
       .toggleFeatured(product.id)
       .pipe(
         timeout(10000),
-        finalize(() => (this.updatingFeaturedProductId = null)),
+        finalize(() => {
+          this.updatingFeaturedProductId = null;
+          this.cdr.markForCheck();
+        }),
       )
       .subscribe({
         next: (response) => {
@@ -216,6 +224,7 @@ export class ProductListComponent implements OnInit {
             error?.name === 'TimeoutError'
               ? 'The featured status update timed out.'
               : error?.error?.message || 'Unable to update featured status.';
+          this.cdr.markForCheck();
         },
       });
   }
@@ -230,7 +239,10 @@ export class ProductListComponent implements OnInit {
       .toggleStatus(product.id)
       .pipe(
         timeout(10000),
-        finalize(() => (this.updatingStatusProductId = null)),
+        finalize(() => {
+          this.updatingStatusProductId = null;
+          this.cdr.markForCheck();
+        }),
       )
       .subscribe({
         next: (response) => {
@@ -256,6 +268,7 @@ export class ProductListComponent implements OnInit {
             error?.name === 'TimeoutError'
               ? 'The status update timed out.'
               : error?.error?.message || 'Unable to update product status.';
+          this.cdr.markForCheck();
         },
       });
   }
@@ -268,6 +281,7 @@ export class ProductListComponent implements OnInit {
 
     setTimeout(() => {
       this.toastMessage = '';
+      this.cdr.markForCheck();
     }, 3000);
   }
 
@@ -291,29 +305,50 @@ export class ProductListComponent implements OnInit {
   }
 
   deleteProduct(product: Product): void {
+    if (this.deletingProductId !== null) {
+      return;
+    }
+
     const confirmed = window.confirm(`Are you sure you want to delete "${product.name}"?`);
 
     if (!confirmed) {
       return;
     }
 
+    this.errorMessage = '';
+    this.deletingProductId = product.id;
+    this.cdr.markForCheck();
+
     this.productService
       .deleteProduct(product.id)
-      .pipe(timeout(10000))
+      .pipe(
+        timeout(10000),
+        finalize(() => {
+          this.deletingProductId = null;
+          this.cdr.markForCheck();
+        }),
+      )
       .subscribe({
-      next: (response) => {
-        if (response.success) {
-          this.showSuccessToast('Product deleted successfully.');
+        next: (response) => {
+          if (!response.success) {
+            this.errorMessage = response.message || 'Unable to delete product.';
+            this.cdr.markForCheck();
+            return;
+          }
 
-          this.loadProducts();
-        }
-      },
+          this.products = this.products.filter((item) => item.id !== product.id);
+          localStorage.setItem(this.productsCacheKey, JSON.stringify(this.products));
+          this.applyFilters();
+          this.showSuccessToast('Product deleted successfully.');
+          this.cdr.markForCheck();
+        },
 
         error: (error) => {
           this.errorMessage =
             error?.name === 'TimeoutError'
               ? 'The delete request timed out.'
               : error?.error?.message || 'Unable to delete product.';
+          this.cdr.markForCheck();
         },
       });
   }

@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import Swal from 'sweetalert2';
+import { EnquiryService } from '../../core/services/enquiry.service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -9,7 +11,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 })
 export class Contact {
   private readonly fb = inject(FormBuilder);
-  submitted = false;
+  private readonly enquiryService = inject(EnquiryService);
+  readonly submitted = signal(false);
+  readonly isSubmitting = signal(false);
+  readonly submitError = signal('');
 
   readonly contactForm = this.fb.group({
 
@@ -50,6 +55,7 @@ export class Contact {
   });
 
   submit(): void {
+    this.submitError.set('');
 
     if (this.contactForm.invalid) {
 
@@ -58,12 +64,40 @@ export class Contact {
       return;
     }
 
-    console.log(
-      'Static form submission:',
-      this.contactForm.value
-    );
+    const values = this.contactForm.getRawValue();
+    this.isSubmitting.set(true);
+    this.enquiryService.submit({
+      name: values.name?.trim() || '',
+      phone: values.phone?.trim() || '',
+      email: values.email?.trim() || null,
+      location: values.location?.trim() || null,
+      requirement: values.requirement?.trim() || '',
+      message: values.message?.trim() || null,
+    }).subscribe({
+      next: (response) => {
+        this.isSubmitting.set(false);
+        if (!response.success) {
+          this.submitError.set(response.message || 'Unable to send your enquiry.');
+          return;
+        }
 
-    this.submitted = true;
+        this.submitted.set(true);
+        const notificationSent = response.notificationSent !== false;
+        void Swal.fire({
+          title: notificationSent ? 'Enquiry submitted!' : 'Enquiry saved',
+          text: notificationSent
+            ? 'Your enquiry has been submitted. We will get back to you soon.'
+            : 'Your enquiry was saved, but the email notification could not be sent. Please contact us directly.',
+          icon: notificationSent ? 'success' : 'warning',
+          confirmButtonText: 'OK',
+          confirmButtonColor: '#1d4ed8',
+        });
+      },
+      error: (error) => {
+        this.isSubmitting.set(false);
+        this.submitError.set(error?.error?.message || 'Unable to send your enquiry. Please try again.');
+      },
+    });
   }
 
 }
