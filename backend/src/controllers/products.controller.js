@@ -70,6 +70,37 @@ const productTableExists = async () => {
   }
 };
 
+const getPublicProducts = async (_req, res) => {
+  try {
+    const exists = await productTableExists();
+
+    if (!exists) {
+      return res.status(200).json({
+        success: true,
+        message: "No active products are available",
+        data: [],
+      });
+    }
+
+    const [products] = await pool.execute(
+      `${productSelect} AND p.status = 1 ORDER BY p.featured DESC, p.created_at DESC`,
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Active products fetched successfully",
+      data: products,
+    });
+  } catch (error) {
+    console.error("Get public products error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to fetch products",
+    });
+  }
+};
+
 const getProducts = async (req, res) => {
   try {
     const exists = await productTableExists();
@@ -391,7 +422,7 @@ const updateProductStatus = async (req, res) => {
 
     return res.status(200).json({
       status: 1,
-      sucess: true,
+      success: true,
       message:
         newStatus === 1
           ? "Product is Activated Sucessfully"
@@ -466,6 +497,7 @@ const updateFeaturedStatus = async (req, res) => {
 };
 
 module.exports = {
+  getPublicProducts,
   getProducts,
   getProduct,
   createProduct,

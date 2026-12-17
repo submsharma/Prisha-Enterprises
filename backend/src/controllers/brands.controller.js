@@ -3,6 +3,35 @@ const { pool } = require('../config/database');
 const validId = (id) => Number.isInteger(Number(id)) && Number(id) > 0;
 const normalizeName = (name) => (typeof name === 'string' ? name.trim() : '');
 
+const getPublicBrands = async (_req, res) => {
+  try {
+    const [rows] = await pool.execute(`
+      SELECT
+        b.id,
+        b.name,
+        COUNT(DISTINCT p.id) AS active_product_count,
+        COALESCE(GROUP_CONCAT(DISTINCT c.name ORDER BY c.name SEPARATOR ', '), '') AS categories
+      FROM brands b
+      LEFT JOIN products p
+        ON p.brand_id = b.id
+        AND p.status = 1
+        AND p.deleted_at IS NULL
+      LEFT JOIN product_categories c ON c.id = p.category_id
+      GROUP BY b.id, b.name
+      ORDER BY b.name
+    `);
+
+    return res.status(200).json({
+      success: true,
+      message: 'Brands fetched successfully',
+      data: rows,
+    });
+  } catch (error) {
+    console.error('Get public brands error:', error);
+    return res.status(500).json({ success: false, message: 'Unable to fetch brands' });
+  }
+};
+
 const getBrands = async (req, res) => {
   try {
     const [rows] = await pool.execute('SELECT id, name FROM brands ORDER BY id DESC');
@@ -108,6 +137,7 @@ const deleteBrand = async (req, res) => {
 };
 
 module.exports = {
+  getPublicBrands,
   getBrands,
   createBrand,
   updateBrand,

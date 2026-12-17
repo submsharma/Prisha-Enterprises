@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { Product } from '../../core/models/product.model';
-import { PRODUCTS } from '../../core/models/product-data';
+import { ProductService } from '../../core/services/product.service';
+import { environment } from '../../../environments/environment';
 
 
 @Component({
@@ -14,21 +15,14 @@ import { PRODUCTS } from '../../core/models/product-data';
   styleUrl: './products.scss',
   templateUrl: './products.html',
 })
-export class Products {
-    readonly products: Product[] = PRODUCTS;
+export class Products implements OnInit {
+  private readonly productService = inject(ProductService);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly apiOrigin = environment.apiUrl.replace(/\/api\/?$/, '');
 
-  readonly categories = [
-    'All',
-    'Plywood',
-    'Laminates',
-    'Hardware'
-  ];
-
-  readonly brands = [
-    'All',
-    'Kridha',
-    'Prisha Enterprises'
-  ];
+  products: Product[] = [];
+  isLoading = true;
+  errorMessage = '';
 
   selectedCategory = 'All';
 
@@ -36,6 +30,61 @@ export class Products {
 
   searchTerm = '';
 
+  ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts(): void {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.productService.getPublicProducts().subscribe({
+      next: (response) => {
+        this.isLoading = false;
+
+        if (!response.success) {
+          this.errorMessage = response.message || 'Unable to load products.';
+          this.cdr.markForCheck();
+          return;
+        }
+
+        this.products = (response.data || [])
+          .filter((product) => product.status === true || Number(product.status) === 1)
+          .map((product) => ({
+            ...product,
+            category: product.category || '',
+            brand: product.brand || product.brand_name || '',
+            brandType: product.brandType || product.brand_type || '',
+            featured:
+              product.featured === true ||
+              Number(product.featured ?? product.is_featured) === 1,
+            applications: this.parseApplications(product.applications),
+          }));
+        this.cdr.markForCheck();
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.errorMessage = error?.error?.message || 'Unable to load products.';
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  get categories(): string[] {
+    const categories = this.products
+      .map((product) => product.category)
+      .filter((category): category is string => !!category);
+
+    return ['All', ...new Set(categories)];
+  }
+
+  get brands(): string[] {
+    const brands = this.products
+      .map((product) => product.brand || product.brand_name)
+      .filter((brand): brand is string => !!brand);
+
+    return ['All', ...new Set(brands)];
+  }
 
   get filteredProducts(): Product[] {
 
@@ -94,6 +143,67 @@ export class Products {
 
     this.searchTerm = '';
 
+  }
+
+  getProductImage(product: Product): string {
+    const image = product.image?.trim();
+    if (!image) {
+      return this.getFallbackImage(product);
+    }
+
+    if (/^(https?:)?\/\//i.test(image) || image.startsWith('data:') || image.startsWith('assets/')) {
+      return image;
+    }
+
+    if (image.startsWith('/assets/')) {
+      return image;
+    }
+
+    const path = image.replace(/^\/+/, '');
+    const uploadPath = path.startsWith('uploads/')
+      ? path
+      : `uploads/products/${path}`;
+    return `${this.apiOrigin}/${uploadPath}`;
+  }
+
+  onProductImageError(event: Event, product: Product): void {
+    const image = event.target as HTMLImageElement;
+    if (image.dataset['fallbackApplied']) {
+      return;
+    }
+
+    image.dataset['fallbackApplied'] = 'true';
+    image.src = this.getFallbackImage(product);
+  }
+
+  private getFallbackImage(product: Product): string {
+    const category = product.category.toLowerCase();
+    if (category.includes('laminat')) {
+      return 'assets/images/products/laminate.jpg';
+    }
+    if (category.includes('hardware')) {
+      return 'assets/images/products/hardware.jpg';
+    }
+    return 'assets/images/products/plywood.jpg';
+  }
+
+  private parseApplications(applications: Product['applications']): string[] {
+    if (Array.isArray(applications)) {
+      return applications;
+    }
+
+    if (typeof applications !== 'string' || !applications.trim()) {
+      return [];
+    }
+
+    try {
+      const parsed = JSON.parse(applications);
+      return Array.isArray(parsed)
+        ? parsed.filter((application): application is string => typeof application === 'string')
+        : [];
+    } catch {
+      return applications.split(',').map((application) => application.trim()).filter(Boolean);
+    }
   }
 
 

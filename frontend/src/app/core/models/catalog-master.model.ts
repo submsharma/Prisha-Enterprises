@@ -17,6 +17,8 @@ export interface CategoryMasterPayload {
 export interface BrandMaster {
   id: number;
   name: string;
+  active_product_count?: number | string;
+  categories?: string;
 }
 
 export interface CatalogMasterResponse<T> {

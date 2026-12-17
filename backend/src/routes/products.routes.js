@@ -4,6 +4,7 @@ const authMiddleware = require('../middleware/auth.middleware');
 const { uploadProductImage } = require('../middleware/upload.middleware');
 const uploadImage = require('../controllers/uploads.controller');
 const {
+  getPublicProducts,
   getProducts,
   getProduct,
   createProduct,
@@ -13,17 +14,19 @@ const {
   updateFeaturedStatus,
 } = require('../controllers/products.controller');
 
-const router = express.Router();
+const publicRouter = express.Router();
+publicRouter.get('/products', getPublicProducts);
 
-router.use(authMiddleware);
+const adminRouter = express.Router();
+adminRouter.use(authMiddleware);
 
-router.get('/products', getProducts);
-router.get('/products/:id', getProduct);
-router.post('/products/upload-image', uploadProductImage, uploadImage);
-router.post('/products', createProduct);
-router.post('/products/update/:id', updateProduct);
-router.post('/products/delete/:id', deleteProduct);
-router.post('/products/status/:id/', updateProductStatus);
-router.post('/products/featured/:id', updateFeaturedStatus);
+adminRouter.get('/products', getProducts);
+adminRouter.get('/products/:id', getProduct);
+adminRouter.post('/products/upload-image', uploadProductImage, uploadImage);
+adminRouter.post('/products', createProduct);
+adminRouter.post('/products/update/:id', updateProduct);
+adminRouter.post('/products/delete/:id', deleteProduct);
+adminRouter.post('/products/status/:id/', updateProductStatus);
+adminRouter.post('/products/featured/:id', updateFeaturedStatus);
 
-module.exports = router;
+module.exports = { publicRouter, adminRouter };

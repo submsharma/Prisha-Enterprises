@@ -118,10 +118,10 @@ export class Home {
       image: 'assets/images/projects/project-2.jpg'
     },
     {
-      title: 'Commercial Interior',
-      location: 'Lucknow',
+      title: 'Prisha Enterprises Showroom',
+      location: 'Mughalsarai',
       category: 'Commercial',
-      image: 'assets/images/projects/project-3.jpg'
+      image: 'assets/images/projects/prisha-showroom.png'
     }
   ];
 

@@ -1,103 +1,86 @@
 <section class="brand-hero">
-
   <div class="container">
-
-    <span class="eyebrow">
-      OUR BRAND PARTNER
-    </span>
-
+    <span class="eyebrow">OUR BRAND PARTNERS</span>
     <h1>
-      Kridha
-      <span>Laminates</span>
+      Quality brands for
+      <span>every project.</span>
     </h1>
-
     <p>
-      Explore premium plywood, laminates and decorative
-      surface solutions for modern interiors.
+      Explore the trusted brands available through Prisha Enterprises
+      for furniture, interiors and construction.
     </p>
-
-    <a
-      routerLink="/products"
-      class="btn btn-light"
-    >
-      Explore Products →
-    </a>
-
+    <a routerLink="/products" class="btn btn-light">Explore Products →</a>
   </div>
-
 </section>
-
 
 <section class="brand-about section">
-
   <div class="container brand-about-grid">
-
     <div>
-
-      <span class="eyebrow dark">
-        MATERIALS
-      </span>
-
+      <span class="eyebrow dark">OUR PARTNERS</span>
       <h2>
-        Designed for
-        <span>modern spaces.</span>
+        Selected for
+        <span>better spaces.</span>
       </h2>
-
     </div>
-
     <div>
-
       <p>
-        Kridha products form an important part of our material
-        offering for furniture, residential interiors,
-        commercial spaces and other projects.
+        We work with trusted material and interior brands to help customers
+        find products suited to their design and project requirements.
       </p>
-
       <p>
-        At Prisha Enterprises, we help customers select
-        suitable materials according to design, application
-        and project requirements.
+        Our brand directory updates from the products managed by Prisha
+        Enterprises, so you can explore the latest available partners.
       </p>
-
     </div>
-
   </div>
-
 </section>
 
-
 <section class="brand-products section">
-
   <div class="container">
-
-    <div class="brand-product-grid">
-
-      <div>
-        <span>01</span>
-        <h3>Plywood</h3>
-        <p>Solutions for furniture and interior construction.</p>
-      </div>
-
-      <div>
-        <span>02</span>
-        <h3>Laminates</h3>
-        <p>Decorative surfaces in a wide range of finishes.</p>
-      </div>
-
-      <div>
-        <span>03</span>
-        <h3>Textures</h3>
-        <p>Contemporary surface options for modern interiors.</p>
-      </div>
-
-      <div>
-        <span>04</span>
-        <h3>Interior Materials</h3>
-        <p>Material solutions for different project requirements.</p>
-      </div>
-
+    <div class="brand-directory-heading">
+      <span class="eyebrow dark">BRAND DIRECTORY</span>
+      <h2>Our <span>brand partners.</span></h2>
     </div>
 
+    @if (isLoading) {
+      <p class="brand-state" role="status">Loading brands...</p>
+    } @else if (errorMessage) {
+      <div class="brand-state" role="alert">
+        <p>{{ errorMessage }}</p>
+        <button type="button" class="brand-retry" (click)="loadBrands()">Try Again</button>
+      </div>
+    } @else if (brands.length) {
+      <div class="brand-product-grid">
+        @for (brand of brands; track brand.id) {
+          <article class="brand-card">
+            <div class="brand-mark" aria-hidden="true">
+              {{ brand.name.charAt(0).toUpperCase() }}
+            </div>
+            <div class="brand-card-content">
+              <span class="brand-card-label">BRAND PARTNER</span>
+              <h3>{{ brand.name }}</h3>
+              <p>
+                {{ brand.active_product_count || 0 }}
+                active
+                {{
+                  brand.active_product_count === 1 || brand.active_product_count === '1'
+                    ? 'product'
+                    : 'products'
+                }}
+              </p>
+              @if (brand.categories) {
+                <span class="brand-categories">{{ brand.categories }}</span>
+              }
+              <a routerLink="/products" class="brand-link">Explore products <span>→</span></a>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="brand-state">
+        <h3>No brand partners yet</h3>
+        <p>Brands added through the admin portal will appear here.</p>
+      </div>
+    }
   </div>
-
 </section>

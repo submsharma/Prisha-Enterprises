@@ -86,23 +86,22 @@ export class Projects implements OnInit {
 
     {
       id: 3,
-      title: 'Commercial Office Interior',
+      title: 'Prisha Enterprises Showroom',
       category: 'Commercial',
-      location: 'Lucknow',
-      duration: '60 Days',
+      location: 'Mughalsarai',
+      duration: 'Showroom',
 
       description:
-        'A professional office interior designed to create an efficient, comfortable and modern working environment.',
+        'Visit the Prisha Enterprises showroom in Mughalsarai for interior, hardware, modular kitchen and plywood solutions.',
 
       image:
-        'assets/images/projects/project-3.jpg',
+        'assets/images/projects/prisha-showroom.png',
 
       services: [
-        'Space Planning',
-        'Office Furniture',
-        'Partitions',
-        'Wall Finishes',
-        'Complete Execution'
+        'Interior Solutions',
+        'Hardware',
+        'Modular Kitchens',
+        'Plywood'
       ]
     },
 
