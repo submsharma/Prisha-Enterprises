@@ -4,7 +4,6 @@ const jwt = require("jsonwebtoken");
 const { pool } = require("../config/database");
 
 const login = async (req, res) => {
-  console.log("Admin login request received:", req);
   try {
     const { email: submittedEmail, password } = req.body || {};
     const email =
@@ -12,7 +11,6 @@ const login = async (req, res) => {
         ? submittedEmail.trim().toLowerCase()
         : "";
 
-    // Validate request
     if (!email || typeof password !== "string" || !password) {
       return res.status(400).json({
         success: false,
@@ -20,16 +18,9 @@ const login = async (req, res) => {
       });
     }
 
-    // Find admin
     const [admins] = await pool.execute(
       `
-        SELECT
-          id,
-          name,
-          email,
-          password_hash,
-          role,
-          status
+        SELECT id, name, email, password_hash, role, status
         FROM admin_users
         WHERE email = ?
         LIMIT 1
@@ -45,8 +36,6 @@ const login = async (req, res) => {
     }
 
     const admin = admins[0];
-
-    // Check account status
     if (!admin.status) {
       return res.status(403).json({
         success: false,
@@ -54,12 +43,7 @@ const login = async (req, res) => {
       });
     }
 
-    // Verify password
-    const passwordMatched = await bcrypt.compare(
-      password,
-      admin.password_hash
-    );
-
+    const passwordMatched = await bcrypt.compare(password, admin.password_hash);
     if (!passwordMatched) {
       return res.status(401).json({
         success: false,
@@ -67,7 +51,6 @@ const login = async (req, res) => {
       });
     }
 
-    // Create JWT
     const token = jwt.sign(
       {
         id: admin.id,
@@ -80,7 +63,6 @@ const login = async (req, res) => {
       }
     );
 
-    // Update last login
     await pool.execute(
       `
         UPDATE admin_users
@@ -113,7 +95,6 @@ const login = async (req, res) => {
   }
 };
 
-// IMPORTANT: Export login
 module.exports = {
   login,
 };

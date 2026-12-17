@@ -38,6 +38,10 @@ export class ProductService {
     return this.http.get<ProductsResponse>(this.API_URL);
   }
 
+  getPublicProducts(): Observable<ProductsResponse> {
+    return this.http.get<ProductsResponse>(`${environment.apiUrl}/products`);
+  }
+
   getProduct(id: number): Observable<ProductResponse> {
     return this.getProducts().pipe(
       map((response) => {

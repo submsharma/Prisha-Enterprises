@@ -78,6 +78,14 @@ module.exports = {
         },
       },
     },
+    '/products': {
+      get: {
+        tags: ['Products'],
+        summary: 'List active products for the public catalogue',
+        operationId: 'getPublicProducts',
+        responses: apiResponses('200', 'Active products fetched', ['500']),
+      },
+    },
     '/enquiries': {
       post: {
         tags: ['Enquiries'],
@@ -246,6 +254,14 @@ module.exports = {
         security: adminSecurity,
         requestBody: requestBody('BrandRequest'),
         responses: apiResponses('201', 'Brand created', ['400', '401', '409', '500']),
+      },
+    },
+    '/brands': {
+      get: {
+        tags: ['Brands'],
+        summary: 'List public brands and their active product counts',
+        operationId: 'getPublicBrands',
+        responses: apiResponses('200', 'Brands fetched', ['500']),
       },
     },
     '/admin/brands/{id}': {

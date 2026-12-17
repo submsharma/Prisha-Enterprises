@@ -39,6 +39,10 @@ export class CatalogMasterService {
     return this.http.get<CatalogMasterResponse<BrandMaster[]>>(`${this.apiUrl}/brands`);
   }
 
+  getPublicBrands(): Observable<CatalogMasterResponse<BrandMaster[]>> {
+    return this.http.get<CatalogMasterResponse<BrandMaster[]>>(`${environment.apiUrl}/brands`);
+  }
+
   createBrand(name: string): Observable<CatalogMasterResponse<BrandMaster>> {
     return this.http.post<CatalogMasterResponse<BrandMaster>>(`${this.apiUrl}/brands`, { name });
   }

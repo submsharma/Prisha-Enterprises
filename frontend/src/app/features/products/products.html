@@ -215,7 +215,19 @@
          PRODUCTS GRID
     ====================================================== -->
 
-    @if (filteredProducts.length > 0) {
+    @if (isLoading) {
+      <div class="empty-state" role="status">
+        <p>Loading products...</p>
+      </div>
+    } @else if (errorMessage) {
+      <div class="empty-state" role="alert">
+        <h3>Products are temporarily unavailable</h3>
+        <p>{{ errorMessage }}</p>
+        <button type="button" class="btn-primary" (click)="loadProducts()">
+          Try Again
+        </button>
+      </div>
+    } @else if (filteredProducts.length > 0) {
 
       <div class="products-grid">
 
@@ -235,9 +247,10 @@
             >
 
               <img
-                [src]="product.image"
+                [src]="getProductImage(product)"
                 [alt]="product.name"
                 loading="lazy"
+                (error)="onProductImageError($event, product)"
               />
 
 
@@ -359,14 +372,7 @@
 
       </div>
 
-    }
-
-
-    <!-- =====================================================
-         EMPTY STATE
-    ====================================================== -->
-
-    @if (filteredProducts.length === 0) {
+    } @else {
 
       <div class="empty-state">
 
@@ -375,11 +381,15 @@
         </div>
 
         <h3>
-          No products found
+          {{ products.length === 0 ? 'Products coming soon' : 'No products found' }}
         </h3>
 
         <p>
-          Try changing your search or filter selection.
+          {{
+            products.length === 0
+              ? 'Please check back soon for our latest products.'
+              : 'Try changing your search or filter selection.'
+          }}
         </p>
 
         <button

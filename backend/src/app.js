@@ -52,7 +52,14 @@ app.use(
   })
 );
 
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use(
+  '/uploads',
+  (_req, res, next) => {
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    next();
+  },
+  express.static(path.join(__dirname, '../uploads')),
+);
 
 const swaggerContentSecurityPolicy = (_req, res, next) => {
   res.setHeader(
@@ -102,11 +109,15 @@ app.use('/api/enquiries', enquiriesRoutes);
 
 app.use('/api/admin/enquiries', adminEnquiriesRoutes);
 
-app.use('/api/admin', productsRoutes);
+app.use('/api', productsRoutes.publicRouter);
+
+app.use('/api/admin', productsRoutes.adminRouter);
 
 app.use('/api/admin', categoriesRoutes);
 
-app.use('/api/admin', brandsRoutes);
+app.use('/api', brandsRoutes.publicRouter);
+
+app.use('/api/admin', brandsRoutes.adminRouter);
 
 app.use('/api/projects', projectsRoutes.publicRouter);
 

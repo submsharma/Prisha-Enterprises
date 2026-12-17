@@ -58,50 +58,121 @@
 	background: var(--white);
 }
 
-.brand-product-grid {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 1px;
-	border: 1px solid var(--border);
-	background: var(--border);
+.brand-directory-heading {
+	margin-bottom: 32px;
 }
 
-.brand-product-grid > div {
-	min-height: 230px;
+.brand-directory-heading h2 {
+	margin: 12px 0 0;
+	color: var(--primary);
+	font-family: Georgia, serif;
+	font-size: clamp(34px, 4vw, 52px);
+	font-weight: 500;
+}
+
+.brand-directory-heading h2 span {
+	color: var(--gold);
+}
+
+.brand-product-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.brand-card {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	min-height: 200px;
 	padding: 28px;
+	border: 1px solid var(--border);
 	background: var(--white);
 }
 
-.brand-product-grid > div > span {
+.brand-mark {
+	display: grid;
+	flex: 0 0 58px;
+	width: 58px;
+	height: 58px;
+	place-items: center;
+	background: var(--cream);
+	color: var(--gold);
+	font-family: Georgia, serif;
+	font-size: 28px;
+}
+
+.brand-card-content {
+	min-width: 0;
+}
+
+.brand-card-label {
 	color: var(--gold);
 	font-size: 12px;
 	font-weight: 700;
 	letter-spacing: 2px;
 }
 
-.brand-product-grid h3 {
-	margin: 46px 0 12px;
+.brand-card h3 {
+	margin: 10px 0 8px;
 	color: var(--primary);
 	font-family: Georgia, serif;
-	font-size: 24px;
+	font-size: 26px;
 	font-weight: 500;
 }
 
-.brand-product-grid p {
-	margin: 0;
+.brand-card p {
+	margin: 0 0 8px;
 	color: var(--text-light);
 	font-size: 13px;
 	line-height: 1.7;
+}
+
+.brand-categories {
+	display: block;
+	margin-bottom: 16px;
+	color: var(--text-light);
+	font-size: 12px;
+	line-height: 1.6;
+}
+
+.brand-link {
+	display: inline-flex;
+	gap: 8px;
+	color: var(--primary);
+	font-size: 12px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.brand-link span {
+	color: var(--gold);
+}
+
+.brand-state {
+	padding: 32px;
+	border: 1px solid var(--border);
+	background: var(--cream);
+	color: var(--text-light);
+}
+
+.brand-state h3,
+.brand-state p {
+	margin-top: 0;
+}
+
+.brand-retry {
+	padding: 10px 16px;
+	border: 0;
+	background: var(--primary);
+	color: var(--white);
+	cursor: pointer;
 }
 
 @media (max-width: 760px) {
 	.brand-about-grid {
 		grid-template-columns: 1fr;
 		gap: 28px;
-	}
-
-	.brand-product-grid {
-		grid-template-columns: repeat(2, 1fr);
 	}
 }
 

@@ -421,25 +421,11 @@
   position: relative;
 }
 
-.image-placeholder {
+.showroom-image {
+  display: block;
+  width: 100%;
   min-height: 600px;
-
-  display: grid;
-  place-items: center;
-
-  background:
-    linear-gradient(
-      135deg,
-      #ddd0bf,
-      #a68a6d
-    );
-
-  color: rgba(59, 36, 24, 0.55);
-
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-align: center;
+  object-fit: cover;
 }
 
 .experience-card {
@@ -1192,7 +1178,7 @@
     width: 100%;
   }
 
-  .image-placeholder {
+  .showroom-image {
     min-height: 430px;
   }
 
