@@ -49,6 +49,8 @@ module.exports = {
     { name: 'Categories' },
     { name: 'Brands' },
     { name: 'Projects' },
+    { name: 'SEO' },
+    { name: 'Admin Users' },
   ],
   paths: {
     '/': {
@@ -65,6 +67,137 @@ module.exports = {
         summary: 'Check API health',
         operationId: 'getApiHealth',
         responses: { 200: jsonResponse('API health status') },
+      },
+    },
+    '/seo': {
+      get: {
+        tags: ['SEO'],
+        summary: 'Get public page SEO settings',
+        operationId: 'getPublicSeoSettings',
+        responses: apiResponses('200', 'SEO settings fetched', ['500']),
+      },
+    },
+    '/seo/admin': {
+      get: {
+        tags: ['SEO'],
+        summary: 'List page SEO settings for administrators',
+        operationId: 'getAdminSeoSettings',
+        security: adminSecurity,
+        responses: apiResponses('200', 'SEO settings fetched', ['401', '500']),
+      },
+    },
+    '/seo/admin/{pageKey}': {
+      put: {
+        tags: ['SEO'],
+        summary: 'Save SEO settings for a public page',
+        operationId: 'saveSeoSettings',
+        security: adminSecurity,
+        parameters: [{
+          name: 'pageKey',
+          in: 'path',
+          required: true,
+          schema: {
+            type: 'string',
+            enum: ['home', 'about', 'products', 'brands', 'interior-solutions', 'contracting', 'projects', 'contact'],
+          },
+        }],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['meta_title', 'meta_description'],
+                properties: {
+                  meta_title: { type: 'string', maxLength: 70 },
+                  meta_description: { type: 'string', maxLength: 160 },
+                  keywords: { type: 'string', maxLength: 1000 },
+                },
+              },
+            },
+          },
+        },
+        responses: apiResponses('200', 'SEO settings saved', ['400', '401', '404', '500']),
+      },
+    },
+    '/admin/users': {
+      get: {
+        tags: ['Admin Users'],
+        summary: 'List administrator accounts',
+        operationId: 'getAdminUsers',
+        security: adminSecurity,
+        responses: apiResponses('200', 'Administrator accounts fetched', ['401', '403', '500']),
+      },
+      post: {
+        tags: ['Admin Users'],
+        summary: 'Create an administrator account',
+        operationId: 'createAdminUser',
+        security: adminSecurity,
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['name', 'email', 'password'],
+                properties: {
+                  name: { type: 'string', maxLength: 150 },
+                  email: { type: 'string', format: 'email', maxLength: 190 },
+                  password: { type: 'string', minLength: 12, maxLength: 72 },
+                },
+              },
+            },
+          },
+        },
+        responses: apiResponses('201', 'Administrator account created', ['400', '401', '403', '409', '500']),
+      },
+    },
+    '/admin/users/{id}': {
+      put: {
+        tags: ['Admin Users'],
+        summary: 'Update an administrator account',
+        operationId: 'updateAdminUser',
+        security: adminSecurity,
+        parameters: [idParameter('id', 'Administrator account ID')],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['name', 'email'],
+                properties: {
+                  name: { type: 'string', maxLength: 150 },
+                  email: { type: 'string', format: 'email', maxLength: 190 },
+                  password: { type: 'string', minLength: 12, maxLength: 72 },
+                },
+              },
+            },
+          },
+        },
+        responses: apiResponses('200', 'Administrator account updated', ['400', '401', '403', '404', '409', '500']),
+      },
+    },
+    '/admin/users/{id}/status': {
+      patch: {
+        tags: ['Admin Users'],
+        summary: 'Activate or deactivate an administrator account',
+        operationId: 'updateAdminUserStatus',
+        security: adminSecurity,
+        parameters: [idParameter('id', 'Administrator account ID')],
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['status'],
+                properties: { status: { type: 'boolean' } },
+              },
+            },
+          },
+        },
+        responses: apiResponses('200', 'Administrator status updated', ['400', '401', '403', '404', '409', '500']),
       },
     },
     '/admin/auth/login': {

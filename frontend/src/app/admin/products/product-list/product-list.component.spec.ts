@@ -62,4 +62,24 @@ describe('ProductListComponent', () => {
     expect(component.filteredProducts).toEqual([]);
     expect(localStorage.setItem).toHaveBeenCalledWith('admin_products_cache', '[]');
   });
+
+  it('paginates products and resets to the first page when filters change', () => {
+    component.products = Array.from({ length: 11 }, (_, index) => ({
+      ...product,
+      id: index + 1,
+      name: `Plywood ${index + 1}`,
+    }));
+    component.applyFilters();
+    component.changePage(2);
+
+    expect(component.pageCount).toBe(2);
+    expect(component.paginatedProducts).toHaveLength(1);
+    expect(component.paginatedProducts[0].id).toBe(11);
+
+    component.searchText = 'Plywood 1';
+    component.applyFilters();
+
+    expect(component.currentPage).toBe(1);
+    expect(component.paginatedProducts.map(({ id }) => id)).toEqual([1, 10, 11]);
+  });
 });

@@ -104,7 +104,7 @@
           </thead>
 
           <tbody>
-            @for (product of filteredProducts; track product.id) {
+            @for (product of paginatedProducts; track product.id) {
               <tr>
                 <td>
                   <div class="product-cell">
@@ -192,6 +192,20 @@
             }
           </tbody>
         </table>
+      </div>
+      <div class="table-footer">
+        <span>Showing {{ pageOffset + 1 }}–{{ pageOffset + paginatedProducts.length }} of {{ filteredProducts.length }}</span>
+        @if (pageCount > 1) {
+          <nav class="pagination" aria-label="Product pagination">
+            <button type="button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+              Previous
+            </button>
+            <span>Page {{ currentPage }} of {{ pageCount }}</span>
+            <button type="button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === pageCount">
+              Next
+            </button>
+          </nav>
+        }
       </div>
     }
   </div>

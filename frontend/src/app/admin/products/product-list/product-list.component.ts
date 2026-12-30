@@ -24,6 +24,7 @@ import { finalize, timeout } from 'rxjs';
 })
 export class ProductListComponent implements OnInit {
 
+  readonly pageSize = 8;
 
 
   private readonly productsCacheKey = 'admin_products_cache';
@@ -35,6 +36,8 @@ export class ProductListComponent implements OnInit {
   products: Product[] = [];
 
   filteredProducts: Product[] = [];
+
+  currentPage = 1;
 
   searchText = '';
 
@@ -110,7 +113,7 @@ export class ProductListComponent implements OnInit {
       }
     });
 }
-  applyFilters(): void {
+  applyFilters(resetPage = true): void {
     const search = this.searchText.trim().toLowerCase();
 
     this.filteredProducts = this.products
@@ -131,6 +134,28 @@ export class ProductListComponent implements OnInit {
         return matchesSearch && matchesCategory && matchesStatus;
       })
       .map((p) => ({ ...p })); // 🔥 FORCE NEW OBJECT REFERENCES
+
+    if (resetPage) {
+      this.currentPage = 1;
+    } else {
+      this.changePage(this.currentPage);
+    }
+  }
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.filteredProducts.length / this.pageSize));
+  }
+
+  get pageOffset(): number {
+    return (this.currentPage - 1) * this.pageSize;
+  }
+
+  get paginatedProducts(): Product[] {
+    return this.filteredProducts.slice(this.pageOffset, this.pageOffset + this.pageSize);
+  }
+
+  changePage(page: number): void {
+    this.currentPage = Math.min(Math.max(page, 1), this.pageCount);
   }
 
   get categories(): string[] {
@@ -210,7 +235,7 @@ export class ProductListComponent implements OnInit {
 
           // 🔥 FORCE CHANGE DETECTION
           this.filteredProducts = [...this.products];
-          this.applyFilters();
+          this.applyFilters(false);
 
           this.showSuccessToast(
             wasFeatured ? 'Product marked as not featured.' : 'Product marked as featured.',
@@ -260,7 +285,7 @@ export class ProductListComponent implements OnInit {
             currentProduct.id === product.id ? updatedProduct : currentProduct,
           );
           localStorage.setItem(this.productsCacheKey, JSON.stringify(this.products));
-          this.applyFilters();
+          this.applyFilters(false);
           this.showSuccessToast(wasActive ? 'Product marked inactive.' : 'Product marked active.');
         },
         error: (error) => {
@@ -338,7 +363,7 @@ export class ProductListComponent implements OnInit {
 
           this.products = this.products.filter((item) => item.id !== product.id);
           localStorage.setItem(this.productsCacheKey, JSON.stringify(this.products));
-          this.applyFilters();
+          this.applyFilters(false);
           this.showSuccessToast('Product deleted successfully.');
           this.cdr.markForCheck();
         },

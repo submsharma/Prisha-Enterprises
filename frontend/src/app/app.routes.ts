@@ -91,6 +91,14 @@ export const routes: Routes = [
         loadComponent: () => import('./admin/projects/projects').then((m) => m.AdminProjects),
       },
       {
+        path: 'seo',
+        loadComponent: () => import('./admin/seo/seo').then((m) => m.AdminSeo),
+      },
+      {
+        path: 'admin-users',
+        loadComponent: () => import('./admin/admin-users/admin-users').then((m) => m.AdminUsers),
+      },
+      {
         path: 'products/add',
         loadComponent: () =>
           import('./admin/products/product-form/product-form.component').then(

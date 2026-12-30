@@ -45,10 +45,14 @@ h2 { margin: 6px 0; font-size: 28px; }
 .card-actions { display: flex; gap: 8px; margin-top: 12px; }
 .card-actions button { padding: 8px 12px; }
 .empty-state { padding: 28px 16px; border: 1px dashed #cbd5e1; border-radius: 10px; text-align: center; }
+.projects-footer, .pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.projects-footer { margin-top: 14px; color: #64748b; font-size: 12px; }
+.pagination { justify-content: flex-end; }
 
 @media (max-width: 650px) {
   .page-header { align-items: flex-start; flex-direction: column; padding: 18px; }
   .fields { grid-template-columns: 1fr; }
   .fields label.wide { grid-column: auto; }
   .photo-upload { align-items: flex-start; flex-direction: column; }
+  .projects-footer { align-items: flex-start; flex-direction: column; }
 }

@@ -99,7 +99,7 @@
       <p class="empty-state">No projects added yet. Use the form above to publish your first one.</p>
     } @else {
       <div class="project-grid">
-        @for (project of projects; track project.id) {
+        @for (project of paginatedProjects; track project.id) {
           <article class="project-card">
             @if (project.photos.length) {
               <img class="cover" [src]="project.photos[0]" [alt]="project.title" />
@@ -114,6 +114,20 @@
               </div>
             </div>
           </article>
+        }
+      </div>
+      <div class="projects-footer">
+        <span>Showing {{ pageOffset + 1 }}–{{ pageOffset + paginatedProjects.length }} of {{ projects.length }}</span>
+        @if (pageCount > 1) {
+          <nav class="pagination" aria-label="Project pagination">
+            <button type="button" class="secondary-button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+              Previous
+            </button>
+            <span>Page {{ currentPage }} of {{ pageCount }}</span>
+            <button type="button" class="secondary-button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === pageCount">
+              Next
+            </button>
+          </nav>
         }
       </div>
     }

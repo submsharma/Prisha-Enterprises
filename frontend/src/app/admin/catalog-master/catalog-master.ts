@@ -27,6 +27,7 @@ interface MasterRow {
   styleUrl: './catalog-master.scss',
 })
 export class CatalogMaster implements OnInit {
+  readonly pageSize = 8;
   private readonly formBuilder = inject(FormBuilder);
   private readonly route = inject(ActivatedRoute);
   private readonly catalogService = inject(CatalogMasterService);
@@ -42,6 +43,7 @@ export class CatalogMaster implements OnInit {
   });
 
   rows = signal<MasterRow[]>([]);
+  currentPage = 1;
   editingId = signal<number | null>(null);
   isLoading = signal(false);
   isSaving = signal(false);
@@ -51,6 +53,22 @@ export class CatalogMaster implements OnInit {
 
   get title(): string {
     return this.isCategoryMaster ? 'Category Master' : 'Brand Master';
+  }
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.rows().length / this.pageSize));
+  }
+
+  get pageOffset(): number {
+    return (this.currentPage - 1) * this.pageSize;
+  }
+
+  get paginatedRows(): MasterRow[] {
+    return this.rows().slice(this.pageOffset, this.pageOffset + this.pageSize);
+  }
+
+  changePage(page: number): void {
+    this.currentPage = Math.min(Math.max(page, 1), this.pageCount);
   }
 
   ngOnInit(): void {
@@ -71,6 +89,7 @@ export class CatalogMaster implements OnInit {
           }
 
           this.rows.set(response.data);
+          this.changePage(this.currentPage);
         },
         error: (error) => this.handleLoadError(error, 'categories'),
       });
@@ -86,6 +105,7 @@ export class CatalogMaster implements OnInit {
         }
 
         this.rows.set(response.data);
+        this.changePage(this.currentPage);
       },
       error: (error) => this.handleLoadError(error, 'brands'),
     });
@@ -196,6 +216,7 @@ export class CatalogMaster implements OnInit {
 
     this.successMessage.set(`${recordType} ${this.editingId() ? 'updated' : 'created'}.`);
     this.cancelEdit();
+    this.currentPage = 1;
     this.loadRows();
   }
 

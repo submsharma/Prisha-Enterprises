@@ -1,0 +1,93 @@
+<section class="seo-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Website content</span>
+      <h1>SEO settings</h1>
+      <p>Manage search titles and descriptions for each public page.</p>
+    </div>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="notice error" role="alert">
+      {{ errorMessage() }}
+      <button type="button" (click)="loadSettings()" [disabled]="isLoading()">Retry</button>
+    </div>
+  }
+  @if (successMessage()) {
+    <div class="notice success" role="status">{{ successMessage() }}</div>
+  }
+
+  <div class="seo-layout">
+    <section class="editor-card">
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">Page metadata</span>
+          <h2>Edit {{ selectedPage.label }}</h2>
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <p class="loading">Loading SEO settings...</p>
+      } @else {
+        <label class="field">
+          <span>Website page</span>
+          <select [value]="selectedPageKey()" (change)="selectPage($event)">
+            @for (page of pages; track page.key) {
+              <option [value]="page.key">{{ page.label }}</option>
+            }
+          </select>
+        </label>
+
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <label class="field">
+            <span>Search title</span>
+            <input formControlName="meta_title" maxlength="70" />
+            <small>{{ form.controls.meta_title.value.length }}/70 characters</small>
+            @if (form.controls.meta_title.invalid && form.controls.meta_title.touched) {
+              <small class="field-error">Enter a title of up to 70 characters.</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Search description</span>
+            <textarea formControlName="meta_description" rows="4" maxlength="160"></textarea>
+            <small>{{ form.controls.meta_description.value.length }}/160 characters</small>
+            @if (form.controls.meta_description.invalid && form.controls.meta_description.touched) {
+              <small class="field-error">Enter a description of up to 160 characters.</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Target keywords</span>
+            <textarea
+              formControlName="keywords"
+              rows="3"
+              maxlength="1000"
+              placeholder="Example: plywood supplier, interior design, modular kitchen"
+            ></textarea>
+            <small>Separate phrases with commas. Use them naturally in the page's visible content too.</small>
+          </label>
+
+          <p class="guidance">
+            Google does not use the meta keywords tag to rank pages. Search titles, descriptions, useful page content,
+            and relevant links are more important; rankings are not guaranteed.
+          </p>
+
+          <button type="submit" class="primary-button" [disabled]="isSaving()">
+            {{ isSaving() ? 'Saving...' : 'Save SEO settings' }}
+          </button>
+        </form>
+      }
+    </section>
+
+    <aside class="preview-card">
+      <span class="eyebrow">Search preview</span>
+      <div class="search-preview">
+        <span class="preview-url">{{ selectedPage.label }} · Prisha Enterprises</span>
+        <strong>{{ form.controls.meta_title.value || selectedPage.title }}</strong>
+        <p>{{ form.controls.meta_description.value || selectedPage.description }}</p>
+      </div>
+      <p class="preview-note">Preview only. Google may choose a different title or description in search results.</p>
+    </aside>
+  </div>
+</section>

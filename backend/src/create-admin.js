@@ -6,16 +6,20 @@ const { pool } = require("./config/database");
 
 const createAdmin = async () => {
   try {
-    const name = "Prisha Admin";
+    const name = process.env.ADMIN_NAME?.trim();
+    const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+    const password = process.env.ADMIN_PASSWORD;
 
-    const email = "admin@prishaenterprises.com";
+    if (!name || !email || !password) {
+      throw new Error("Set ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD in backend/.env");
+    }
 
-    const password = "Admin@12345";
+    if (password.length < 5) {
+      throw new Error("ADMIN_PASSWORD must be at least 5 characters long");
+    }
 
-    // Hash password
     const passwordHash = await bcrypt.hash(password, 12);
 
-    // Insert admin
     const [result] = await pool.execute(
       `
             INSERT INTO admin_users
@@ -27,7 +31,7 @@ const createAdmin = async () => {
             )
             VALUES (?, ?, ?, ?)
             `,
-      [name, email, passwordHash, "Super Admin"],
+      [name, email, passwordHash, process.env.ADMIN_ROLE?.trim() || "Super Admin"],
     );
 
     console.log("✅ Admin created successfully");
@@ -37,6 +41,7 @@ const createAdmin = async () => {
     console.log("Email:", email);
   } catch (error) {
     console.error("❌ Failed to create admin:", error.message);
+    process.exitCode = 1;
   } finally {
     await pool.end();
   }

@@ -4,6 +4,7 @@ import { filter } from 'rxjs';
 import { Header } from './layout/header/header';
 import { WhatsappButton } from './layout/whatsapp-button/whatsapp-button';
 import { Footer } from './layout/footer/footer';
+import { SeoMetadataService } from './core/services/seo-metadata.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ export class App {
   readonly isAdminRoute = signal(false);
 
   constructor() {
+    inject(SeoMetadataService);
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe((event) => {

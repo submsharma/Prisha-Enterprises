@@ -17,6 +17,8 @@ const brandsRoutes = require('./routes/brands.routes');
 const enquiriesRoutes = require('./routes/enquiries.routes');
 const adminEnquiriesRoutes = require('./routes/admin-enquiries.routes');
 const projectsRoutes = require('./routes/projects.routes');
+const seoRoutes = require('./routes/seo.routes');
+const adminUsersRoutes = require('./routes/admin-users.routes');
 
 // ===============================
 // Security
@@ -122,6 +124,12 @@ app.use('/api/admin', brandsRoutes.adminRouter);
 app.use('/api/projects', projectsRoutes.publicRouter);
 
 app.use('/api/admin/projects', projectsRoutes.adminRouter);
+
+app.use('/api/seo', seoRoutes.publicRouter);
+
+app.use('/api/seo/admin', seoRoutes.adminRouter);
+
+app.use('/api/admin/users', adminUsersRoutes);
 
 // ===============================
 // Export

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Project, ProjectService } from '../../core/services/project.service';
 
@@ -16,10 +16,13 @@ interface PendingPhoto {
   styleUrl: './projects.scss',
 })
 export class AdminProjects implements OnInit, OnDestroy {
+  readonly pageSize = 6;
   private readonly projectService = inject(ProjectService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   readonly categories = ['Residential', 'Commercial', 'Kitchen', 'Turnkey'];
   readonly projects: Project[] = [];
+  currentPage = 1;
   readonly existingPhotos: string[] = [];
   readonly pendingPhotos: PendingPhoto[] = [];
   title = '';
@@ -33,6 +36,22 @@ export class AdminProjects implements OnInit, OnDestroy {
   isSaving = false;
   errorMessage = '';
   successMessage = '';
+
+  get pageCount(): number {
+    return Math.max(1, Math.ceil(this.projects.length / this.pageSize));
+  }
+
+  get pageOffset(): number {
+    return (this.currentPage - 1) * this.pageSize;
+  }
+
+  get paginatedProjects(): Project[] {
+    return this.projects.slice(this.pageOffset, this.pageOffset + this.pageSize);
+  }
+
+  changePage(page: number): void {
+    this.currentPage = Math.min(Math.max(page, 1), this.pageCount);
+  }
 
   ngOnInit(): void {
     this.loadProjects();
@@ -50,14 +69,18 @@ export class AdminProjects implements OnInit, OnDestroy {
         this.isLoading = false;
         if (!response.success) {
           this.errorMessage = response.message || 'Unable to load projects.';
+          this.cdr.markForCheck();
           return;
         }
 
         this.projects.splice(0, this.projects.length, ...(response.data || []));
+        this.changePage(this.currentPage);
+        this.cdr.markForCheck();
       },
       error: (error: { error?: { message?: string } }) => {
         this.isLoading = false;
         this.errorMessage = error?.error?.message || 'Unable to load projects.';
+        this.cdr.markForCheck();
       },
     });
   }
@@ -152,16 +175,22 @@ export class AdminProjects implements OnInit, OnDestroy {
         this.isSaving = false;
         if (!response.success) {
           this.errorMessage = response.message || 'Unable to save project.';
+          this.cdr.markForCheck();
           return;
         }
 
         this.successMessage = this.editingId ? 'Project updated.' : 'Project added.';
+        if (!this.editingId) {
+          this.currentPage = 1;
+        }
         this.resetForm();
+        this.cdr.markForCheck();
         this.loadProjects();
       },
       error: (error: { error?: { message?: string } }) => {
         this.isSaving = false;
         this.errorMessage = error?.error?.message || 'Unable to save project.';
+        this.cdr.markForCheck();
       },
     });
   }
@@ -174,14 +203,18 @@ export class AdminProjects implements OnInit, OnDestroy {
       next: (response) => {
         if (!response.success) {
           this.errorMessage = response.message || 'Unable to delete project.';
+          this.cdr.markForCheck();
           return;
         }
 
         this.successMessage = 'Project deleted.';
+        this.changePage(this.currentPage);
+        this.cdr.markForCheck();
         this.loadProjects();
       },
       error: (error: { error?: { message?: string } }) => {
         this.errorMessage = error?.error?.message || 'Unable to delete project.';
+        this.cdr.markForCheck();
       },
     });
   }

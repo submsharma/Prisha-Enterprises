@@ -1,0 +1,146 @@
+<section class="users-page">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">System access</span>
+      <h1>Admin users</h1>
+      <p>Create accounts and manage access to the admin portal.</p>
+    </div>
+    <span class="record-count">{{ accounts().length }} accounts</span>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="notice error" role="alert">{{ errorMessage() }}</div>
+  }
+  @if (successMessage()) {
+    <div class="notice success" role="status">{{ successMessage() }}</div>
+  }
+
+  @if (!isSuperAdmin) {
+    <div class="empty-state">Only an active Super Admin can manage administrator accounts.</div>
+  } @else {
+    <div class="users-layout">
+      <section class="editor-card">
+        <div class="card-heading">
+          <div>
+            <span class="eyebrow">{{ editingId() ? 'Update account' : 'New account' }}</span>
+            <h2>{{ editingId() ? 'Edit admin user' : 'Create admin user' }}</h2>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="save()">
+          <label class="field">
+            <span>Full name</span>
+            <input formControlName="name" maxlength="150" autocomplete="name" />
+            @if (form.controls.name.invalid && form.controls.name.touched) {
+              <small class="field-error">Enter a name (up to 150 characters).</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Email address</span>
+            <input formControlName="email" type="email" maxlength="190" autocomplete="email" />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <small class="field-error">Enter a valid email address.</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>{{ editingId() ? 'New password (optional)' : 'Password' }}</span>
+            <input
+              formControlName="password"
+              type="password"
+              autocomplete="new-password"
+              maxlength="72"
+              [placeholder]="editingId() ? 'Leave blank to keep the current password' : 'At least 12 characters'"
+            />
+            @if (form.controls.password.invalid && form.controls.password.touched) {
+              <small class="field-error">
+                {{ editingId() ? 'A new password must contain at least 12 characters.' : 'Password must contain at least 12 characters.' }}
+              </small>
+            }
+          </label>
+
+          <p class="access-note">
+            New accounts receive Admin access. Super Admin privileges can’t be assigned or changed here.
+          </p>
+
+          <div class="form-actions">
+            @if (editingId()) {
+              <button type="button" class="secondary-button" (click)="cancelEdit()">Cancel</button>
+            }
+            <button type="submit" class="primary-button" [disabled]="isSaving()">
+              {{ isSaving() ? 'Saving...' : (editingId() ? 'Save changes' : 'Create account') }}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="table-card">
+        <div class="table-heading">
+          <div>
+            <span class="eyebrow">Access directory</span>
+            <h2>Administrator accounts</h2>
+          </div>
+          <button type="button" class="secondary-button" (click)="loadAccounts()" [disabled]="isLoading()">
+            Refresh
+          </button>
+        </div>
+
+        @if (isLoading()) {
+          <div class="empty-state">Loading administrator accounts...</div>
+        } @else if (!accounts().length) {
+          <div class="empty-state">No administrator accounts found.</div>
+        } @else {
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Last login</th>
+                  <th class="actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (account of accounts(); track account.id) {
+                  <tr>
+                    <td>
+                      <strong>{{ account.name }}</strong>
+                      @if (account.id === currentAdminId) {
+                        <small class="current-user">You</small>
+                      }
+                    </td>
+                    <td>{{ account.email }}</td>
+                    <td>{{ account.role }}</td>
+                    <td>
+                      <span class="status" [class.inactive]="!isActive(account)">
+                        {{ isActive(account) ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                    <td>{{ account.last_login ? (account.last_login | date: 'medium') : 'Never' }}</td>
+                    <td>
+                      <div class="row-actions">
+                        <button type="button" class="edit-button" (click)="edit(account)">Edit</button>
+                        <button
+                          type="button"
+                          class="status-button"
+                          [class.deactivate]="isActive(account)"
+                          [disabled]="account.id === currentAdminId || updatingStatusId() === account.id"
+                          (click)="toggleStatus(account)"
+                        >
+                          {{ updatingStatusId() === account.id ? 'Saving...' : (isActive(account) ? 'Deactivate' : 'Activate') }}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</section>

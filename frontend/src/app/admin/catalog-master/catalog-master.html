@@ -97,9 +97,9 @@
               </tr>
             </thead>
             <tbody>
-              @for (row of rows(); track row.id) {
+              @for (row of paginatedRows; track row.id; let index = $index) {
                 <tr>
-                  <td>{{ rows().indexOf(row) + 1 }}</td>
+                  <td>{{ pageOffset + index + 1 }}</td>
                   <td>
                     <strong>{{ row.name }}</strong>
                     @if (isCategoryMaster && row.description) {
@@ -138,6 +138,20 @@
               }
             </tbody>
           </table>
+        </div>
+        <div class="table-footer">
+          <span>Showing {{ pageOffset + 1 }}–{{ pageOffset + paginatedRows.length }} of {{ rows().length }}</span>
+          @if (pageCount > 1) {
+            <nav class="pagination" aria-label="Catalogue pagination">
+              <button type="button" class="secondary-button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+                Previous
+              </button>
+              <span>Page {{ currentPage }} of {{ pageCount }}</span>
+              <button type="button" class="secondary-button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === pageCount">
+                Next
+              </button>
+            </nav>
+          }
         </div>
       }
     </div>
